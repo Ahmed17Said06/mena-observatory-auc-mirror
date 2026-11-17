@@ -285,6 +285,7 @@ a.pt-cap:hover { color: var(--p-gold-d); text-decoration: underline; }
                     <div class="pt-logo"><img src="/img/partners/image72.png" alt="UNESCO IFAP"></div>
                     <div class="pt-logo"><img src="/img/partners/image73.jpg" alt="GIZ"></div>
                     <div class="pt-logo"><img src="/img/partners/image75.png" alt="Anna Lindh Foundation"></div>
+                    <div class="pt-logo"><img src="/img/partners/image87.png" alt="Abdin's Consultancy Group (ACG)"></div>
                 </div>
             </div>
 
