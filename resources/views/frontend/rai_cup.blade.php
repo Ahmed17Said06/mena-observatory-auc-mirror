@@ -134,8 +134,8 @@
                     'photo' => null,
                 ],
                 [
-                    'name'  => ['Ms. Lamiaa El Rashidy', 'السيدة لمياء الرشيدي'],
-                    'role'  => ['Senior Manager, Incubation Department, Technology Innovation and Entrepreneurship Center (TIEC)', 'مدير عام إدارة الحاضنات بمركز إبداع التكنولوجيا وريادة الأعمال (TIEC)'],
+                    'name'  => ['Eng. Lamiaa El Rashidi', 'م. لمياء الرشيدي'],
+                    'role'  => ['Senior Manager, Incubation Department, Technology Innovation and Entrepreneurship Center (TIEC)', 'مدير إدارة الحاضنات بمركز الإبداع وريادة الأعمال (TIEC)'],
                     'photo' => null,
                 ],
             ],
