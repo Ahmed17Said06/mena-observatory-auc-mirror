@@ -65,6 +65,23 @@
     .finalists-box p {
         color: #ffffff !important;
     }
+    .rai-cup-hub {
+        display: inline-block;
+        background: var(--mena-gold);
+        color: var(--menablue);
+        padding: 15px 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 20px;
+        transition: background .3s ease, transform .3s ease;
+    }
+    .rai-cup-hub:hover,
+    .rai-cup-hub:focus-visible {
+        background: #e89d0f;
+        color: var(--menablue);
+        transform: translateY(-2px);
+    }
 </style>
 
 <div class="rai-cup-hero">
@@ -176,6 +193,11 @@
 
             <p>By convening key stakeholders from academia, government and the private sector, the Responsible AI Cup Awards Ceremony underscores AUC's and A2K4D's commitment to advancing responsible AI practices and supporting innovation that aligns with societal values and inclusive development.</p>
         @endif
+
+        <a href="{{ route('rai_cup') }}" class="rai-cup-hub">
+            {{ tr('Explore the RAI Cup: every edition, its finalists and media', 'استكشف كأس الذكاء الاصطناعي المسؤول: جميع النسخ والفرق المتأهلة والوسائط') }}
+            <i class="fas {{ LaravelLocalization::getCurrentLocale() === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right' }} ms-2" aria-hidden="true"></i>
+        </a>
 
     </div>
 </div>

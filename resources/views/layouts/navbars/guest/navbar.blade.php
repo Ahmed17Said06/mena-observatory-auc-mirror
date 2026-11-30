@@ -911,6 +911,10 @@
         [dir="rtl"] .search-box button { right: auto; left: 5px; }
         [dir="rtl"] .dropdown-toggle::after { margin-left: 0; margin-right: 5px; }
         [dir="rtl"] .dropdown-menu { left: auto; right: 0; }
+        /* A dropdown near the end of the menu opens towards the page, not
+           past its edge (Community, next to the page's left edge in Arabic). */
+        .dropdown--end .dropdown-menu { left: auto; right: 0; }
+        [dir="rtl"] .dropdown--end .dropdown-menu { right: auto; left: 0; }
         [dir="rtl"] .dropdown-menu a::before { content: '←'; left: auto; right: -20px; }
         [dir="rtl"] .dropdown-menu a:hover { transform: translateX(-5px); padding-left: 16px; padding-right: 24px; }
         [dir="rtl"] .dropdown-menu a:hover::before { right: 8px; left: auto; }
@@ -1018,10 +1022,13 @@
                     <li class="@if (str(Route::current()->getName())->contains('inclusive_ai')) active @endif">
                         <a href="{{ route('inclusive_ai') }}">{{ tr('Inclusive AI Research Network','شبكة أبحاث الذكاء الاصطناعي الشامل') }}</a>
                     </li>
+                    <li class="@if (str(Route::current()->getName())->contains('rai_cup')) active @endif">
+                        <a href="{{ route('rai_cup') }}">{{ tr('RAI Cup','كأس الذكاء الاصطناعي المسؤول') }}</a>
+                    </li>
                     <li class="@if (str(Route::current()->getName())->contains('news')) active @endif">
                         <a href="{{ route('news.index') }}">@lang('translation.news', ['default' => 'News'])</a>
                     </li>
-                    <li class="dropdown @if (str(Route::current()->getName())->contains('community')) active @endif">
+                    <li class="dropdown dropdown--end @if (str(Route::current()->getName())->contains('community')) active @endif">
                         <a href="{{ route('community') }}" class="dropdown-toggle">@lang('translation.community')</a>
                         <div class="dropdown-menu">
                             <a href="{{ route('communities') }}">@lang('translation.community-title')</a>
@@ -1086,6 +1093,9 @@
                 </li>
                 <li class="@if (str(Route::current()->getName())->contains('inclusive_ai')) active @endif">
                     <a href="{{ route('inclusive_ai') }}">{{ tr('Inclusive AI Research Network','شبكة أبحاث الذكاء الاصطناعي الشامل') }}</a>
+                </li>
+                <li class="@if (str(Route::current()->getName())->contains('rai_cup')) active @endif">
+                    <a href="{{ route('rai_cup') }}">{{ tr('RAI Cup','كأس الذكاء الاصطناعي المسؤول') }}</a>
                 </li>
                 <li class="@if (str(Route::current()->getName())->contains('news')) active @endif">
                     <a href="{{ route('news.index') }}">@lang('translation.news', ['default' => 'News'])</a>

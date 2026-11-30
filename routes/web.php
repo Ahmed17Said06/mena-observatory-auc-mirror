@@ -13,6 +13,7 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\RegionalController;
 use App\Http\Controllers\NewWorkController;
 use App\Http\Controllers\PwMenaController;
+use App\Http\Controllers\RaiCupController;
 use App\Models\static_content;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
@@ -114,6 +115,9 @@ Route::group([
 
     // Inclusive AI Research Network
     Route::get('/inclusive-ai', [RegionalController::class, 'inclusiveAi'])->name('inclusive_ai');
+
+    // Responsible AI Cup
+    Route::get('/rai-cup', [RaiCupController::class, 'index'])->name('rai_cup');
 
     // Feminist AI route
     Route::get('/feminist-ai', function () {
