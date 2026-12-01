@@ -4,7 +4,7 @@
 
 @php
     /*
-     * The editions, newest first. Every text is an [English, Arabic] pair.
+     * The editions, oldest first. Every text is an [English, Arabic] pair.
      * A block with nothing in it is not shown, so an edition can go up with
      * its dates and grow as its judges, finalists and media come in.
      *
@@ -18,32 +18,6 @@
      *   more      a route name and its link text, shown at the end of the edition
      */
     $editions = [
-        [
-            'id'      => 'rai-cup-2',
-            'title'   => ['RAI Cup 2.0', 'كأس الذكاء الاصطناعي المسؤول 2.0'],
-            'period'  => ['2026 · Under the auspices of the Ministry of Communications and Information Technology (MCIT)', '2026 · تحت رعاية وزارة الاتصالات وتكنولوجيا المعلومات'],
-            'summary' => [
-                'The second edition opened to SMEs and startups across the MENA region that build or use AI. Applicants first submitted an Expression of Interest outlining their eligibility and AI solution; shortlisted companies then completed a detailed self-assessment against responsible AI principles. Workshops and training sessions ran alongside the competition to help participants strengthen their responsible AI practices.',
-                'فُتح باب المشاركة في النسخة الثانية أمام الشركات الصغيرة والمتوسطة والشركات الناشئة في منطقة الشرق الأوسط وشمال أفريقيا التي تطوّر حلولًا قائمة على الذكاء الاصطناعي أو تستخدمها. قدّم المتقدمون أولًا طلبات لإبداء الاهتمام توضّح أهليتهم وحلولهم، ثم استكملت الشركات المؤهلة تقييمًا ذاتيًا مفصلًا وفق مبادئ الذكاء الاصطناعي المسؤول. ورافقت المسابقة ورش عمل وتدريبات لمساعدة المشاركين على تعزيز ممارساتهم في الذكاء الاصطناعي المسؤول.',
-            ],
-            'dates' => [
-                [['August 2026', 'أغسطس 2026'], ['Competition launched under the auspices of MCIT', 'إطلاق المسابقة تحت رعاية وزارة الاتصالات وتكنولوجيا المعلومات']],
-                [['10 September 2026', '10 سبتمبر 2026'], ['Deadline for Expressions of Interest', 'آخر موعد لتقديم طلبات إبداء الاهتمام']],
-                [['24 November 2026', '24 نوفمبر 2026'], ['Closing ceremony', 'الحفل الختامي']],
-            ],
-            'figures_title' => ['Prizes', 'الجوائز'],
-            'figures' => [
-                ['USD 4,000', ['First place', 'المركز الأول']],
-                ['USD 3,000', ['Second place', 'المركز الثاني']],
-                ['USD 2,000', ['Third place', 'المركز الثالث']],
-            ],
-            'figures_note' => ['The fourth and fifth places receive honorary awards.', 'ويحصل صاحبا المركزين الرابع والخامس على جوائز تقديرية.'],
-            'finalists' => [],
-            'judges'    => [],
-            'photos'    => [],
-            'videos'    => [],
-            'more'      => null,
-        ],
         [
             'id'      => 'rai-cup-1',
             'title'   => ['First edition', 'النسخة الأولى'],
@@ -147,6 +121,32 @@
                 ],
             ],
             'more' => ['route' => 'news.rai-cup', 'text' => ['Read the awards ceremony announcement', 'اقرأ إعلان حفل توزيع الجوائز']],
+        ],
+        [
+            'id'      => 'rai-cup-2',
+            'title'   => ['RAI Cup 2.0', 'كأس الذكاء الاصطناعي المسؤول 2.0'],
+            'period'  => ['2026 · Under the auspices of the Ministry of Communications and Information Technology (MCIT)', '2026 · تحت رعاية وزارة الاتصالات وتكنولوجيا المعلومات'],
+            'summary' => [
+                'The second edition opened to SMEs and startups across the MENA region that build or use AI. Applicants first submitted an Expression of Interest outlining their eligibility and AI solution; shortlisted companies then completed a detailed self-assessment against responsible AI principles. Workshops and training sessions ran alongside the competition to help participants strengthen their responsible AI practices.',
+                'فُتح باب المشاركة في النسخة الثانية أمام الشركات الصغيرة والمتوسطة والشركات الناشئة في منطقة الشرق الأوسط وشمال أفريقيا التي تطوّر حلولًا قائمة على الذكاء الاصطناعي أو تستخدمها. قدّم المتقدمون أولًا طلبات لإبداء الاهتمام توضّح أهليتهم وحلولهم، ثم استكملت الشركات المؤهلة تقييمًا ذاتيًا مفصلًا وفق مبادئ الذكاء الاصطناعي المسؤول. ورافقت المسابقة ورش عمل وتدريبات لمساعدة المشاركين على تعزيز ممارساتهم في الذكاء الاصطناعي المسؤول.',
+            ],
+            'dates' => [
+                [['August 2026', 'أغسطس 2026'], ['Competition launched under the auspices of MCIT', 'إطلاق المسابقة تحت رعاية وزارة الاتصالات وتكنولوجيا المعلومات']],
+                [['10 September 2026', '10 سبتمبر 2026'], ['Deadline for Expressions of Interest', 'آخر موعد لتقديم طلبات إبداء الاهتمام']],
+                [['24 November 2026', '24 نوفمبر 2026'], ['Closing ceremony', 'الحفل الختامي']],
+            ],
+            'figures_title' => ['Prizes', 'الجوائز'],
+            'figures' => [
+                ['USD 4,000', ['First place', 'المركز الأول']],
+                ['USD 3,000', ['Second place', 'المركز الثاني']],
+                ['USD 2,000', ['Third place', 'المركز الثالث']],
+            ],
+            'figures_note' => ['The fourth and fifth places receive honorary awards.', 'ويحصل صاحبا المركزين الرابع والخامس على جوائز تقديرية.'],
+            'finalists' => [],
+            'judges'    => [],
+            'photos'    => [],
+            'videos'    => [],
+            'more'      => null,
         ],
     ];
 
