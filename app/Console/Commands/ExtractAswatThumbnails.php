@@ -47,14 +47,14 @@ class ExtractAswatThumbnails extends Command
         $thumbDir = 'aswat_thumbs';
         $disk->makeDirectory($thumbDir);
 
-        $aswats = Aswat::where('link', 'like', '%drive.google.com/file/d/%')->get();
+        $aswats = Aswat::where('link', 'like', '%drive.google.com/file/%')->get();
 
         $done = 0;
         $skipped = 0;
         $failed = [];
 
         foreach ($aswats as $a) {
-            if (!preg_match('~drive\.google\.com/file/d/([A-Za-z0-9_-]+)~', $a->link, $m)) {
+            if (!preg_match('~drive\.google\.com/file/(?:u/\d+/)?d/([A-Za-z0-9_-]+)~', $a->link, $m)) {
                 continue;
             }
             $id = $m[1];

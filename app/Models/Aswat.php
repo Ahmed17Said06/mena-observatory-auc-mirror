@@ -66,7 +66,9 @@ class Aswat extends Model
             return 'https://www.youtube.com/embed/' . $m[1] . '?autoplay=1&rel=0';
         }
 
-        if (preg_match('~drive\.google\.com/file/d/([A-Za-z0-9_-]+)~', $link, $m)) {
+        // A link copied while signed in to several Google accounts carries the
+        // account number: drive.google.com/file/u/1/d/<id>/view.
+        if (preg_match('~drive\.google\.com/file/(?:u/\d+/)?d/([A-Za-z0-9_-]+)~', $link, $m)) {
             return 'https://drive.google.com/file/d/' . $m[1] . '/preview';
         }
 
