@@ -13,7 +13,8 @@
      *   finalists name, initial, sector, place (or null), desc (or null),
      *             logo (a file under public/img/rai-cup/logos/, or null for the initial)
      *   judges    name, role, photo (under public/img/rai-cup/judges/, or null for initials)
-     *   photos    src (under public/img/rai-cup/), alt
+     *   photos    src (under public/img/rai-cup/, 1600px; the tile loads a 640px-wide
+     *             copy at the same path under public/img/rai-cup/thumbs/), alt
      *   videos    link (YouTube or Google Drive), title
      *   interviews  the same; a link that is also in Aswat shows that record's thumbnail
      *   partners  name, logo (a path under public/, or null), mono (the letters shown without a logo)
@@ -25,21 +26,25 @@
             'title'   => ['First edition', 'النسخة الأولى'],
             'period'  => ['2025–2026 · Under the patronage of the Ministry of Communications and Information Technology (MCIT)', '2025–2026 · تحت رعاية وزارة الاتصالات وتكنولوجيا المعلومات'],
             'summary' => [
-                'Launched in October 2025, the first RAI Cup was the first competition in Egypt for SMEs and startups building or using AI, with a focus on responsible AI practice. It drew 41 applications across seven sectors, most of them from Egypt. The top five pitched to a panel of judges at the awards ceremony, which also marked the 16th anniversary of A2K4D.',
-                'أُطلقت النسخة الأولى في أكتوبر 2025 باعتبارها أول مسابقة من نوعها في مصر تستهدف الشركات الصغيرة والمتوسطة والشركات الناشئة التي تطوّر حلولًا قائمة على الذكاء الاصطناعي أو تستخدمها، مع التركيز على ممارسات الذكاء الاصطناعي المسؤول. واستقطبت 41 طلبًا من سبعة قطاعات جاء معظمها من مصر، وقدّمت الشركات الخمس الأولى عروضها النهائية أمام لجنة التحكيم في حفل توزيع الجوائز الذي تزامن مع الذكرى السادسة عشرة لتأسيس مركز A2K4D.',
+                'Launched in October 2025, the first RAI Cup was the first competition in Egypt for SMEs and startups building or using AI, with a focus on responsible AI practice. It drew 41 applications across seven sectors, most of them from Egypt. The four finalists pitched to a panel of judges at the awards ceremony, which also marked the 16th anniversary of A2K4D.',
+                'أُطلقت النسخة الأولى في أكتوبر 2025 باعتبارها أول مسابقة من نوعها في مصر تستهدف الشركات الصغيرة والمتوسطة والشركات الناشئة التي تطوّر حلولًا قائمة على الذكاء الاصطناعي أو تستخدمها، مع التركيز على ممارسات الذكاء الاصطناعي المسؤول. واستقطبت 41 طلبًا من سبعة قطاعات جاء معظمها من مصر، وقدّمت الشركات الأربع المتأهلة عروضها النهائية أمام لجنة التحكيم في حفل توزيع الجوائز الذي تزامن مع الذكرى السادسة عشرة لتأسيس مركز A2K4D.',
             ],
             'phases' => [
                 [['Open call', 'الدعوة المفتوحة'], ['SMEs and startups across the MENA region applied, showing how they embed responsible AI principles in their products, from development to deployment.', 'تقدّمت الشركات الصغيرة والمتوسطة والشركات الناشئة من منطقة الشرق الأوسط وشمال أفريقيا بطلباتها، موضّحةً كيف تدمج مبادئ الذكاء الاصطناعي المسؤول في منتجاتها، من التطوير إلى التشغيل.']],
-                [['Evaluation', 'التقييم'], ['The submissions were evaluated against responsible AI principles, and the strongest were selected for the final.', 'جرى تقييم الطلبات وفق مبادئ الذكاء الاصطناعي المسؤول، واختيرت أقواها للتأهل إلى المرحلة النهائية.']],
-                [['Final pitches and awards', 'العروض النهائية وتوزيع الجوائز'], ['The finalists pitched to a panel of expert judges, and the winners were awarded at the closing ceremony.', 'قدّمت الشركات المتأهلة عروضها أمام لجنة من الخبراء، وكُرّم الفائزون في الحفل الختامي.']],
+                // Phases 2–4 and the figures follow the team's "RAI Cup 1.0
+                // overview" slide (RAI Cup 2.0 information session).
+                [['Evaluation', 'التقييم'], ['The applications were assessed with an evaluation tool based on key responsible AI principles.', 'قُيّمت الطلبات باستخدام أداة تقييم قائمة على المبادئ الأساسية للذكاء الاصطناعي المسؤول.']],
+                [['Training and self-assessment', 'التدريب والتقييم الذاتي'], ['Nine companies completed the training and submitted the self-assessment form.', 'أتمّت تسع شركات التدريب وقدّمت استمارة التقييم الذاتي.']],
+                [['Final pitches and awards', 'العروض النهائية وتوزيع الجوائز'], ['The four finalists pitched to a panel of expert judges, and all four received monetary awards.', 'قدّمت الشركات الأربع المتأهلة عروضها أمام لجنة من الخبراء، وحصلت جميعها على جوائز مالية.']],
             ],
             'figures_title' => ['In numbers', 'بالأرقام'],
             'figures' => [
                 ['41', ['applications', 'طلبًا']],
                 ['7', ['sectors', 'قطاعات']],
-                ['5', ['finalists', 'شركات في المرحلة النهائية']],
+                ['9', ['trained and self-assessed', 'شركات أتمّت التدريب والتقييم الذاتي']],
+                ['4', ['finalists', 'شركات في المرحلة النهائية']],
             ],
-            'figures_note' => ['The first, second and third places received financial awards from A2K4D; the fourth and fifth places received honorary awards.', 'حصل الفائزون بالمراكز الأول والثاني والثالث على جوائز مالية من مركز A2K4D، فيما حصل صاحبا المركزين الرابع والخامس على جوائز تقديرية.'],
+            'figures_note' => ['All four finalists received monetary awards from A2K4D.', 'حصلت الشركات الأربع المتأهلة جميعها على جوائز مالية من مركز A2K4D.'],
             'finalists' => [
                 [
                     'name'    => 'Rology',
@@ -108,7 +113,17 @@
                     'photo' => null,
                 ],
             ],
-            'photos' => [],
+            // From the team's Drive folder of the awards ceremony, 18 January 2026.
+            'photos' => [
+                ['src' => 'first-edition/ceremony-hall.jpg', 'alt' => ['Opening remarks at the awards ceremony', 'الكلمات الافتتاحية في حفل توزيع الجوائز']],
+                ['src' => 'first-edition/pitch-1.jpg', 'alt' => ['A finalist pitches to the judges', 'أحد المتأهلين يقدّم عرضه أمام لجنة التحكيم']],
+                ['src' => 'first-edition/pitch-2.jpg', 'alt' => ['A finalist presents at the awards ceremony', 'أحد المتأهلين يقدّم عرضه في حفل توزيع الجوائز']],
+                ['src' => 'first-edition/judges.jpg', 'alt' => ['The judges and the audience during the pitches', 'لجنة التحكيم والحضور خلال العروض']],
+                ['src' => 'first-edition/certificate.jpg', 'alt' => ['A finalist receives a certificate', 'أحد المتأهلين يتسلّم شهادة التقدير']],
+                ['src' => 'first-edition/award-cheque.jpg', 'alt' => ['A finalist team receives its award', 'فريق متأهل يتسلّم جائزته']],
+                ['src' => 'first-edition/finalists-with-awards.jpg', 'alt' => ['The finalists with their awards', 'الفرق المتأهلة مع جوائزها']],
+                ['src' => 'first-edition/group.jpg', 'alt' => ['Finalists, judges, guests and the A2K4D team', 'الفرق المتأهلة ولجنة التحكيم والضيوف وفريق مركز A2K4D']],
+            ],
             'videos' => [
                 [
                     'link'  => 'https://www.youtube.com/watch?v=O6S9pztSVaI',
@@ -117,6 +132,7 @@
             ],
             // The interviews in Aswat, in the series' order.
             'interviews' => [
+                ['link' => 'https://drive.google.com/file/d/1UF7oDNCLiAmijylvnxA6DABs4dQxw2b1/view', 'title' => ['Interview with Dr. Marwa Seoudi', 'مقابلة مع د. مروة سعودي']],
                 ['link' => 'https://drive.google.com/file/d/10VEE0feIBpmyzH3GrYF-r4i5qf4SNLCw/view', 'title' => ['Interview with Zaher AI', 'مقابلة مع Zaher AI']],
                 ['link' => 'https://drive.google.com/file/d/1ypBmAeqTvovL-pD3Tk_6JumQk-hUE0s3/view', 'title' => ['Interview with Synqanun', 'مقابلة مع Synqanun']],
                 ['link' => 'https://drive.google.com/file/d/1EPrlgzMvafXOFLtlaR6WxbomHQOzv9NC/view', 'title' => ['Interview with AgriCan', 'مقابلة مع AgriCan']],
@@ -152,7 +168,18 @@
             'figures_note' => ['The fourth and fifth places receive honorary awards.', 'ويحصل صاحبا المركزين الرابع والخامس على جوائز تقديرية.'],
             'finalists'  => [],
             'judges'     => [],
-            'photos'     => [],
+            // From the team's Drive folders: the workshops (Marwan Abdin;
+            // Dr. Marwa Seoudi) and the awards ceremony, 24 November 2026.
+            'photos'     => [
+                ['src' => 'second-edition/workshop-abdin.jpg', 'alt' => ['Marwan Abdin’s workshop for the participants', 'ورشة عمل مروان عابدين للمشاركين']],
+                ['src' => 'second-edition/workshop-abdin-group.jpg', 'alt' => ['Participants in Marwan Abdin’s workshop', 'المشاركون في ورشة عمل مروان عابدين']],
+                ['src' => 'second-edition/workshop-seoudi.jpg', 'alt' => ['Dr. Marwa Seoudi’s workshop for the participants', 'ورشة عمل د. مروة سعودي للمشاركين']],
+                ['src' => 'second-edition/workshop-seoudi-group.jpg', 'alt' => ['Participants in Dr. Marwa Seoudi’s workshops', 'المشاركون في ورش عمل د. مروة سعودي']],
+                ['src' => 'second-edition/workshop-seoudi-room.jpg', 'alt' => ['Participants and trainers at a RAI Cup 2.0 workshop', 'المشاركون والمدربون في إحدى ورش عمل كأس الذكاء الاصطناعي المسؤول 2.0']],
+                ['src' => 'second-edition/ceremony-hall.jpg', 'alt' => ['Opening remarks by Dr. Hoda Baraka at the RAI Cup 2.0 awards ceremony, Oriental Hall, AUC Tahrir Campus', 'الكلمة الافتتاحية للدكتورة هدى بركة في حفل توزيع جوائز كأس الذكاء الاصطناعي المسؤول 2.0، القاعة الشرقية، حرم الجامعة الأمريكية بالتحرير']],
+                ['src' => 'second-edition/ceremony-team.jpg', 'alt' => ['The A2K4D team at the RAI Cup 2.0 awards ceremony', 'فريق مركز A2K4D في حفل توزيع جوائز كأس الذكاء الاصطناعي المسؤول 2.0']],
+                ['src' => 'second-edition/participants.jpg', 'alt' => ['RAI Cup 2.0 participants and organisers at AUC Tahrir Campus', 'المشاركون والمنظمون في كأس الذكاء الاصطناعي المسؤول 2.0 بحرم الجامعة الأمريكية بالتحرير']],
+            ],
             'videos'     => [],
             'interviews' => [],
             'partners'   => [],
@@ -194,7 +221,7 @@
         'href'     => route('news.rai-cup'),
         'external' => false,
         'title'    => tr('Responsible AI Cup Awards Ceremony', 'حفل ختام كأس الذكاء الاصطناعي المسؤول'),
-        'desc'     => tr('A2K4D hosts the first Responsible AI Cup Awards Ceremony under the patronage of MCIT, with the five finalists pitching to the judges.', 'يستضيف مركز A2K4D حفل ختام النسخة الأولى من كأس الذكاء الاصطناعي المسؤول تحت رعاية وزارة الاتصالات وتكنولوجيا المعلومات، حيث تقدّم الشركات الخمس المتأهلة عروضها أمام لجنة التحكيم.'),
+        'desc'     => tr('A2K4D hosts the first Responsible AI Cup Awards Ceremony under the patronage of MCIT, with the finalists pitching to the judges.', 'يستضيف مركز A2K4D حفل ختام النسخة الأولى من كأس الذكاء الاصطناعي المسؤول تحت رعاية وزارة الاتصالات وتكنولوجيا المعلومات، حيث تقدّم الشركات المتأهلة عروضها أمام لجنة التحكيم.'),
         'date'     => '2026-01-18',
         'source'   => null,
     ])->sortByDesc('date')->values();
@@ -371,7 +398,7 @@
                         @foreach($edition['photos'] as $photo)
                             <a href="{{ asset('img/rai-cup/' . $photo['src']) }}" class="rc-photo js-media-open"
                                data-image="{{ asset('img/rai-cup/' . $photo['src']) }}" data-title="{{ $t($photo['alt']) }}">
-                                <img src="{{ asset('img/rai-cup/' . $photo['src']) }}" alt="{{ $t($photo['alt']) }}" loading="lazy">
+                                <img src="{{ asset('img/rai-cup/thumbs/' . $photo['src']) }}" alt="{{ $t($photo['alt']) }}" loading="lazy">
                             </a>
                         @endforeach
                     </div>
