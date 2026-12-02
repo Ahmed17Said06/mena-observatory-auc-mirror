@@ -6,15 +6,17 @@
     /*
      * The editions, oldest first. Every text is an [English, Arabic] pair.
      * A block with nothing in it is not shown, so an edition can go up with
-     * its dates and grow as its judges, finalists and media come in.
+     * its phases and grow as its judges, finalists and media come in.
      *
-     *   dates     [[when], [what]]
+     *   phases    [[name], [what happened]], in order; numbered on the page
      *   figures   [number, [label]], with figures_title and figures_note
      *   finalists name, initial, sector, place (or null), desc (or null),
      *             logo (a file under public/img/rai-cup/logos/, or null for the initial)
      *   judges    name, role, photo (under public/img/rai-cup/judges/, or null for initials)
      *   photos    src (under public/img/rai-cup/), alt
      *   videos    link (YouTube or Google Drive), title
+     *   interviews  the same; a link that is also in Aswat shows that record's thumbnail
+     *   partners  name, logo (a path under public/, or null), mono (the letters shown without a logo)
      *   more      a route name and its link text, shown at the end of the edition
      */
     $editions = [
@@ -26,9 +28,10 @@
                 'Launched in October 2025, the first RAI Cup was the first competition in Egypt for SMEs and startups building or using AI, with a focus on responsible AI practice. It drew 41 applications across seven sectors, most of them from Egypt. The top five pitched to a panel of judges at the awards ceremony, which also marked the 16th anniversary of A2K4D.',
                 'أُطلقت النسخة الأولى في أكتوبر 2025 باعتبارها أول مسابقة من نوعها في مصر تستهدف الشركات الصغيرة والمتوسطة والشركات الناشئة التي تطوّر حلولًا قائمة على الذكاء الاصطناعي أو تستخدمها، مع التركيز على ممارسات الذكاء الاصطناعي المسؤول. واستقطبت 41 طلبًا من سبعة قطاعات جاء معظمها من مصر، وقدّمت الشركات الخمس الأولى عروضها النهائية أمام لجنة التحكيم في حفل توزيع الجوائز الذي تزامن مع الذكرى السادسة عشرة لتأسيس مركز A2K4D.',
             ],
-            'dates' => [
-                [['October 2025', 'أكتوبر 2025'], ['Competition launched', 'إطلاق المسابقة']],
-                [['18 January 2026', '18 يناير 2026'], ['Final pitches and awards ceremony, Founders Spaces, Downtown Cairo', 'العروض النهائية وحفل توزيع الجوائز، مساحة فاوندَرْز، وسط القاهرة']],
+            'phases' => [
+                [['Open call', 'الدعوة المفتوحة'], ['SMEs and startups across the MENA region applied, showing how they embed responsible AI principles in their products, from development to deployment.', 'تقدّمت الشركات الصغيرة والمتوسطة والشركات الناشئة من منطقة الشرق الأوسط وشمال أفريقيا بطلباتها، موضّحةً كيف تدمج مبادئ الذكاء الاصطناعي المسؤول في منتجاتها، من التطوير إلى التشغيل.']],
+                [['Evaluation', 'التقييم'], ['The submissions were evaluated against responsible AI principles, and the strongest were selected for the final.', 'جرى تقييم الطلبات وفق مبادئ الذكاء الاصطناعي المسؤول، واختيرت أقواها للتأهل إلى المرحلة النهائية.']],
+                [['Final pitches and awards', 'العروض النهائية وتوزيع الجوائز'], ['The finalists pitched to a panel of expert judges, and the winners were awarded at the closing ceremony.', 'قدّمت الشركات المتأهلة عروضها أمام لجنة من الخبراء، وكُرّم الفائزون في الحفل الختامي.']],
             ],
             'figures_title' => ['In numbers', 'بالأرقام'],
             'figures' => [
@@ -72,14 +75,6 @@
                     'logo'    => null,
                 ],
                 [
-                    'name'    => 'Cluster',
-                    'initial' => 'C',
-                    'sector'  => null,
-                    'place'   => null,
-                    'desc'    => null,
-                    'logo'    => null,
-                ],
-                [
                     'name'    => 'Zaher AI',
                     'initial' => 'Z',
                     'sector'  => ['Digital visibility', 'الرؤية الرقمية'],
@@ -120,6 +115,18 @@
                     'title' => ['Marking a Milestone: RAI Cup Awards & 16 Years of A2K4D', 'محطة فارقة: جوائز كأس الذكاء الاصطناعي المسؤول و16 عامًا على تأسيس A2K4D'],
                 ],
             ],
+            // The interviews in Aswat, in the series' order.
+            'interviews' => [
+                ['link' => 'https://drive.google.com/file/d/10VEE0feIBpmyzH3GrYF-r4i5qf4SNLCw/view', 'title' => ['Interview with Zaher AI', 'مقابلة مع Zaher AI']],
+                ['link' => 'https://drive.google.com/file/d/1ypBmAeqTvovL-pD3Tk_6JumQk-hUE0s3/view', 'title' => ['Interview with Synqanun', 'مقابلة مع Synqanun']],
+                ['link' => 'https://drive.google.com/file/d/1EPrlgzMvafXOFLtlaR6WxbomHQOzv9NC/view', 'title' => ['Interview with AgriCan', 'مقابلة مع AgriCan']],
+                ['link' => 'https://drive.google.com/file/d/1vGfNQHIOYBtfAL2f43WQbtJCGll2R-m3/view', 'title' => ['Interview with Cloudilic', 'مقابلة مع Cloudilic']],
+                ['link' => 'https://drive.google.com/file/d/18tFJvt0zspM_1RQuXng4L6tiEBupBoxp/view', 'title' => ['Interview with Rology', 'مقابلة مع Rology']],
+            ],
+            'partners' => [
+                ['name' => ['UNDP Egypt', 'برنامج الأمم المتحدة الإنمائي في مصر'], 'logo' => 'img/partners/image23.png', 'mono' => 'UNDP'],
+                ['name' => ['Ministry of Communications and Information Technology (MCIT)', 'وزارة الاتصالات وتكنولوجيا المعلومات'], 'logo' => null, 'mono' => 'MCIT'],
+            ],
             'more' => ['route' => 'news.rai-cup', 'text' => ['Read the awards ceremony announcement', 'اقرأ إعلان حفل توزيع الجوائز']],
         ],
         [
@@ -130,10 +137,11 @@
                 'The second edition opened to SMEs and startups across the MENA region that build or use AI. Applicants first submitted an Expression of Interest outlining their eligibility and AI solution; shortlisted companies then completed a detailed self-assessment against responsible AI principles. Workshops and training sessions ran alongside the competition to help participants strengthen their responsible AI practices.',
                 'فُتح باب المشاركة في النسخة الثانية أمام الشركات الصغيرة والمتوسطة والشركات الناشئة في منطقة الشرق الأوسط وشمال أفريقيا التي تطوّر حلولًا قائمة على الذكاء الاصطناعي أو تستخدمها. قدّم المتقدمون أولًا طلبات لإبداء الاهتمام توضّح أهليتهم وحلولهم، ثم استكملت الشركات المؤهلة تقييمًا ذاتيًا مفصلًا وفق مبادئ الذكاء الاصطناعي المسؤول. ورافقت المسابقة ورش عمل وتدريبات لمساعدة المشاركين على تعزيز ممارساتهم في الذكاء الاصطناعي المسؤول.',
             ],
-            'dates' => [
-                [['August 2026', 'أغسطس 2026'], ['Competition launched under the auspices of MCIT', 'إطلاق المسابقة تحت رعاية وزارة الاتصالات وتكنولوجيا المعلومات']],
-                [['10 September 2026', '10 سبتمبر 2026'], ['Deadline for Expressions of Interest', 'آخر موعد لتقديم طلبات إبداء الاهتمام']],
-                [['24 November 2026', '24 نوفمبر 2026'], ['Closing ceremony', 'الحفل الختامي']],
+            'phases' => [
+                [['Expression of Interest', 'إبداء الاهتمام'], ['Applicants outlined their eligibility and their AI solution.', 'قدّم المتقدمون طلبات توضّح أهليتهم وحلولهم القائمة على الذكاء الاصطناعي.']],
+                [['Self-assessment', 'التقييم الذاتي'], ['Shortlisted companies completed a detailed self-assessment against responsible AI principles.', 'استكملت الشركات المؤهلة تقييمًا ذاتيًا مفصلًا وفق مبادئ الذكاء الاصطناعي المسؤول.']],
+                [['Workshops and training', 'ورش العمل والتدريب'], ['Participants strengthened their responsible AI practices through workshops and training sessions.', 'عزّز المشاركون ممارساتهم في الذكاء الاصطناعي المسؤول من خلال ورش العمل والدورات التدريبية.']],
+                [['Closing ceremony', 'الحفل الختامي'], ['The winners were announced and awarded at the closing ceremony.', 'أُعلن عن الفائزين وكُرّموا في الحفل الختامي.']],
             ],
             'figures_title' => ['Prizes', 'الجوائز'],
             'figures' => [
@@ -142,11 +150,13 @@
                 ['USD 2,000', ['Third place', 'المركز الثالث']],
             ],
             'figures_note' => ['The fourth and fifth places receive honorary awards.', 'ويحصل صاحبا المركزين الرابع والخامس على جوائز تقديرية.'],
-            'finalists' => [],
-            'judges'    => [],
-            'photos'    => [],
-            'videos'    => [],
-            'more'      => null,
+            'finalists'  => [],
+            'judges'     => [],
+            'photos'     => [],
+            'videos'     => [],
+            'interviews' => [],
+            'partners'   => [],
+            'more'       => null,
         ],
     ];
 
@@ -163,8 +173,13 @@
         return mb_strtoupper($first . $last);
     };
 
-    // Video cards reuse the Aswat model's embed and thumbnail rules.
-    $video = fn (string $link) => (new \App\Models\Aswat)->forceFill(['link' => $link, 'thumbnail_image' => null]);
+    // Video cards reuse the Aswat model's embed and thumbnail rules. A video
+    // that is also in Aswat comes from its record, so the thumbnail uploaded
+    // there (Drive videos have no automatic one) shows here too.
+    $clipLinks = collect($editions)->flatMap(fn ($e) => array_column(array_merge($e['videos'], $e['interviews']), 'link'));
+    $aswat = \App\Models\Aswat::whereIn('link', $clipLinks->all())->get()->keyBy('link');
+    $video = fn (string $link) => $aswat->get($link)
+        ?? (new \App\Models\Aswat)->forceFill(['link' => $link, 'thumbnail_image' => null]);
 
     // The news column: the RAI Cup news items, plus the first edition's
     // ceremony announcement (a page of its own, not a News row).
@@ -259,14 +274,15 @@
 
             <p class="rc-sec__lead">{{ $t($edition['summary']) }}</p>
 
-            @if(!empty($edition['dates']))
+            @if(!empty($edition['phases']))
                 <div class="rc-subsec">
-                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('Key dates', 'مواعيد رئيسية') }}</h3>
-                    <ol class="rc-dates">
-                        @foreach($edition['dates'] as [$when, $what])
-                            <li class="rc-date">
-                                <span class="rc-date__when">{{ $t($when) }}</span>
-                                <span class="rc-date__what">{{ $t($what) }}</span>
+                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('Competition phases', 'مراحل المسابقة') }}</h3>
+                    <ol class="rc-phases">
+                        @foreach($edition['phases'] as [$name, $what])
+                            <li class="rc-phase">
+                                <span class="rc-phase__step">{{ tr('Phase', 'المرحلة') }} {{ $loop->iteration }}</span>
+                                <span class="rc-phase__name">{{ $t($name) }}</span>
+                                <span class="rc-phase__desc">{{ $t($what) }}</span>
                             </li>
                         @endforeach
                     </ol>
@@ -362,25 +378,46 @@
                 </div>
             @endif
 
-            @if(!empty($edition['videos']))
-                <div class="rc-subsec">
-                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('Videos', 'فيديوهات') }}</h3>
-                    <div class="rc-videos">
-                        @foreach($edition['videos'] as $v)
-                            @php $clip = $video($v['link']); @endphp
-                            <a href="{{ $v['link'] }}" class="rc-video js-media-open" target="_blank" rel="noopener"
-                               data-embed="{{ $clip->embed_url }}" data-title="{{ $t($v['title']) }}">
-                                <span class="rc-video__thumb">
-                                    <img src="{{ $clip->thumbnail_url ?: asset('img/card-placeholder.svg') }}" alt="" loading="lazy"
-                                         onerror="this.onerror=null;this.src='{{ asset('img/card-placeholder.svg') }}'">
-                                    <span class="rc-video__play" aria-hidden="true">
-                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" focusable="false"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+            @foreach(['videos' => ['Videos', 'فيديوهات'], 'interviews' => ['Interviews', 'مقابلات']] as $clipKey => $clipHeading)
+                @if(!empty($edition[$clipKey]))
+                    <div class="rc-subsec">
+                        <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ $t($clipHeading) }}</h3>
+                        <div class="rc-videos">
+                            @foreach($edition[$clipKey] as $v)
+                                @php $clip = $video($v['link']); @endphp
+                                <a href="{{ $v['link'] }}" class="rc-video js-media-open" target="_blank" rel="noopener"
+                                   data-embed="{{ $clip->embed_url }}" data-title="{{ $t($v['title']) }}">
+                                    <span class="rc-video__thumb">
+                                        <img src="{{ $clip->thumbnail_url ?: asset('img/card-placeholder.svg') }}" alt="" loading="lazy"
+                                             onerror="this.onerror=null;this.src='{{ asset('img/card-placeholder.svg') }}'">
+                                        <span class="rc-video__play" aria-hidden="true">
+                                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" focusable="false"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                                        </span>
                                     </span>
-                                </span>
-                                <span class="rc-video__title">{{ $t($v['title']) }}</span>
-                            </a>
-                        @endforeach
+                                    <span class="rc-video__title">{{ $t($v['title']) }}</span>
+                                </a>
+                            @endforeach
+                        </div>
                     </div>
+                @endif
+            @endforeach
+
+            @if(!empty($edition['partners']))
+                <div class="rc-subsec">
+                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('Partners', 'الشركاء') }}</h3>
+                    <ul class="rc-partners">
+                        @foreach($edition['partners'] as $p)
+                            <li class="rc-partner">
+                                {{-- The name sits beside the logo, so the logo is decorative. --}}
+                                @if($p['logo'])
+                                    <div class="rc-partner__logo"><img src="{{ asset($p['logo']) }}" alt="" loading="lazy"></div>
+                                @else
+                                    <div class="rc-partner__logo rc-partner__logo--mono" aria-hidden="true">{{ $p['mono'] }}</div>
+                                @endif
+                                <span class="rc-partner__name">{{ $t($p['name']) }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
                 </div>
             @endif
 
@@ -682,8 +719,8 @@
         flex-shrink: 0;
     }
 
-    /* ── Key dates ── */
-    .rc-dates {
+    /* ── Competition phases ── */
+    .rc-phases {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 1.25rem;
@@ -691,7 +728,7 @@
         padding: 0;
         margin: 0;
     }
-    .rc-date {
+    .rc-phase {
         display: flex;
         flex-direction: column;
         gap: .35rem;
@@ -701,18 +738,24 @@
         border-radius: 12px;
         padding: 1.25rem 1.5rem;
     }
-    .rc-date__when {
+    .rc-phase__step {
         font-size: .8rem;
         font-weight: 700;
         letter-spacing: .05em;
         text-transform: uppercase;
         color: var(--rc-gold-deep);
     }
-    .rc-date__what {
+    .rc-phase__name {
         font-size: .95rem;
         font-weight: 600;
         line-height: 1.5;
         color: var(--menablue);
+    }
+    /* The card description's type (.rc-card__desc), without its clamp */
+    .rc-phase__desc {
+        font-size: .82rem;
+        line-height: 1.55;
+        color: var(--rc-muted);
     }
 
     /* ── Figures (the IAIRN cohort page's numbers band) ── */
@@ -763,7 +806,8 @@
         gap: 1rem;
         align-items: center;
     }
-    .rc-finalist__logo {
+    .rc-finalist__logo,
+    .rc-partner__logo {
         flex: 0 0 72px;
         width: 72px;
         height: 72px;
@@ -775,19 +819,24 @@
         justify-content: center;
         overflow: hidden;
     }
-    .rc-finalist__logo img {
+    .rc-finalist__logo img,
+    .rc-partner__logo img {
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
         padding: 6px;
     }
-    .rc-finalist__logo--mono {
+    .rc-finalist__logo--mono,
+    .rc-partner__logo--mono {
         background: var(--menablue);
         border-color: var(--menablue);
         color: var(--mena-gold);
         font-weight: 800;
         font-size: 1.75rem;
     }
+    /* A partner's letters are an acronym (MCIT), not one initial */
+    .rc-partner__logo--mono { font-size: 1rem; letter-spacing: .04em; }
+
     .rc-finalist__name {
         color: var(--menablue);
         font-size: 1.1rem;
@@ -917,9 +966,12 @@
         position: relative;
         display: block;
         aspect-ratio: 16 / 9;
+        overflow: hidden;
         background: var(--rc-navy-deep);
     }
-    .rc-video__thumb img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+    /* Out of flow, so a thumbnail of another shape (YouTube's are 4:3) is
+       cropped to the 16:9 box instead of stretching the card. */
+    .rc-video__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; }
     .rc-video__play {
         position: absolute;
         top: 50%; left: 50%;
@@ -960,6 +1012,31 @@
         background: var(--rc-gold-mid);
         color: var(--menablue);
         transform: translateY(-2px);
+    }
+
+    /* ── Partners (the finalist's logo box beside a name, on the phase card) ── */
+    .rc-partners {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.25rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .rc-partner {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: #fff;
+        border: 1px solid var(--rc-line);
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+    }
+    .rc-partner__name {
+        font-size: .95rem;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--menablue);
     }
 
     /* ── Cards (blog posts, news) ── */

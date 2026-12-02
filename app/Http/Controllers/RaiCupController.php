@@ -9,7 +9,7 @@ use App\Models\static_content;
 /**
  * The Responsible AI Cup page (/rai-cup).
  *
- * The editions themselves (dates, judges, finalists, photos, videos) are
+ * The editions themselves (phases, judges, finalists, photos, videos) are
  * written in the view. This controller loads what lives elsewhere on the site
  * and is cross-posted here without moving it:
  *   - blog posts carrying the "RAI Cup" tag (tag a post in the Blogs admin
