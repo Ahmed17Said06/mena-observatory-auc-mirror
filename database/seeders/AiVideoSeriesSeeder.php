@@ -17,9 +17,6 @@ use Illuminate\Support\Facades\Storage;
  * cut from the series Drive folder) and commit a still from it, then run:
  *
  *     php artisan db:seed --class=Database\Seeders\AiVideoSeriesSeeder --force
- *
- * Planned (not yet finalised):
- *   EP05: Governing AI – Frameworks, Policy & Our Collective Future
  */
 class AiVideoSeriesSeeder extends Seeder
 {
@@ -48,6 +45,12 @@ class AiVideoSeriesSeeder extends Seeder
             'title'       => 'AI Video Series – EP04: The Responsible AI Challenge – Ethics, Bias & Fairness',
             'description' => 'Algorithmic bias and fairness · Transparency and explainability · AI misinformation and deepfakes · Principles of Responsible AI',
             'thumb'       => 'ai-video-series-ep4.jpg',
+        ],
+        [
+            'link'        => 'https://drive.google.com/file/d/1vr56upFK2Y8wsiYl0Xge3fnP6Y2eGlZ1/view',
+            'title'       => 'AI Video Series – EP05: Governing AI – Frameworks, Policy & Our Collective Future',
+            'description' => 'Global AI governance overview · EU AI Act and GDPR · Role of observatories and civil society · Building a responsible AI future',
+            'thumb'       => 'ai-video-series-ep5.jpg',
         ],
     ];
 
