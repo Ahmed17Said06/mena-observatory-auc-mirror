@@ -10,7 +10,7 @@
     <div class="container my-3 my-lg-5">
         <div class='row'>
             <div class="col-lg-4">
-                <img class="community-img" src="{{Storage::url($community->image)}}">
+                <img class="community-img" src="{{ $community->image ? Storage::url($community->image) : '/img/card-placeholder.svg' }}" onerror="this.onerror=null;this.src='/img/card-placeholder.svg'">
             </div>
             @php
                 // Show approved Arabic name/bio in AR locale; fall back to English.
