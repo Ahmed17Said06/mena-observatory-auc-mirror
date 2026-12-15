@@ -2,6 +2,12 @@
 
 @section('title', tr('Responsible AI Cup | MENA Observatory', 'كأس الذكاء الاصطناعي المسؤول | مرصد الشرق الأوسط وشمال أفريقيا'))
 
+{{-- The page's carousels: Swiper 9, the carousel library the site already loads --}}
+@push('header')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9.4.1/swiper-bundle.min.css"
+          integrity="sha384-tOPXDsn4moKzmRcYpDt8mOcJWxzy89N8dK0oEkxTx90DZYjDdznDQ4IEiH1pcZH5" crossorigin="anonymous">
+@endpush
+
 @php
     /*
      * The page follows the team's "RAI Cup Website Info" document. Every text
@@ -9,13 +15,14 @@
      *
      * Each edition:
      *   overview    its paragraphs; one that carries links is ['html' => [en, ar]]
-     *   photo       the photo under the overview (src, alt), or null
+     *   photo       the first photo of the carousel beside the overview (src, alt), or null
+     *   video       the large video under the overview: link, title, caption; or null
      *   figures     "In numbers": [number, [label]]
      *   finalists   name, initial, place, sector, country (or null), desc (or null),
      *               logo (a file under public/img/rai-cup/logos/, or null for the initial)
      *   prizes      [amount, [place]], with prizes_note
-     *   interviews  link (YouTube or Google Drive), title; a link that is also in
-     *               Aswat shows that record's thumbnail
+     *   interviews  link (YouTube or Google Drive), title. A video (this or `video`)
+     *               that is also in Aswat shows that record's thumbnail
      *   partners    name, role (or null), logo (a path under public/, or null),
      *               mono (the letters shown without a logo)
      *   judges, experts  name, role, photo (under public/img/rai-cup/judges/, or null
@@ -23,7 +30,7 @@
      *   finalists_intro, judges_intro, experts_intro  a sentence before the list, or null
      *   testimonials  name, role (or null), quote: its paragraphs, and
      *               ['list' => [...]] where the quote has a bulleted list
-     *   photos      groups, each a title (or null) and its items
+     *   photos      the rest of the carousel beside the overview
      *   more        a route name and its link text, shown at the end of the edition
      *
      * A photo is src (under public/img/rai-cup/, 1600px; a tile loads the
@@ -64,17 +71,23 @@
                 ],
                 [
                     'The RAI Cup 1.0 journey culminated in an Awards Ceremony held on 18 January 2026. The Ceremony was held alongside the Access to Knowledge for Development Center’s (A2K4D) 16th Anniversary event, under the patronage of the Egyptian Ministry of Communications and Information Technology (MCIT), and in collaboration with ITIDA, and UNDP Egypt. Held at The Auditorium, Founders Spaces, in Downtown Cairo, the event brought together key stakeholders from the AI startups ecosystem, distinguished experts, policymakers, and members of A2K4D’s network and the MENA Observatory on Responsible AI. Throughout the day, RAI Cup finalists showcased innovative solutions grounded in the principles of Responsible AI, followed by engaging discussions and thoughtful Q&A sessions from the panel of judges.',
-                    'وتُوّجت رحلة النسخة الأولى بحفل توزيع الجوائز الذي أُقيم في 18 يناير 2026، بالتزامن مع احتفالية الذكرى السادسة عشرة لتأسيس مركز الوصول إلى المعرفة من أجل التنمية (A2K4D)، تحت رعاية وزارة الاتصالات وتكنولوجيا المعلومات المصرية، وبالتعاون مع هيئة تنمية صناعة تكنولوجيا المعلومات (ITIDA) وبرنامج الأمم المتحدة الإنمائي في مصر. وجمع الحفل، الذي أُقيم في قاعة The Auditorium بمساحة Founders Spaces في وسط القاهرة، أبرز الأطراف المعنية في منظومة الشركات الناشئة في مجال الذكاء الاصطناعي، ونخبة من الخبراء وصانعي السياسات، وأعضاء شبكة مركز A2K4D ومرصد الشرق الأوسط وشمال أفريقيا للذكاء الاصطناعي المسؤول. وعلى مدار اليوم، عرضت الشركات المتأهلة حلولًا مبتكرة قائمة على مبادئ الذكاء الاصطناعي المسؤول، تلتها نقاشات ثرية وجلسات أسئلة وأجوبة مع لجنة التحكيم.',
+                    'وتُوّجت رحلة النسخة الأولى بحفل توزيع الجوائز الذي أُقيم في 18 يناير 2026، بالتزامن مع احتفالية الذكرى السادسة عشرة لتأسيس مركز إتاحة المعرفة من أجل التنمية (A2K4D)، تحت رعاية وزارة الاتصالات وتكنولوجيا المعلومات المصرية، وبالتعاون مع هيئة تنمية صناعة تكنولوجيا المعلومات (ITIDA) وبرنامج الأمم المتحدة الإنمائي في مصر. وجمع الحفل، الذي أُقيم في قاعة The Auditorium بمساحة فاوندَرْز في وسط القاهرة، أبرز الأطراف المعنية في منظومة الشركات الناشئة في مجال الذكاء الاصطناعي، ونخبة من الخبراء وصانعي السياسات، وأعضاء شبكة مركز A2K4D ومرصد الشرق الأوسط وشمال أفريقيا للذكاء الاصطناعي المسؤول. وعلى مدار اليوم، عرضت الشركات المتأهلة حلولًا مبتكرة قائمة على مبادئ الذكاء الاصطناعي المسؤول، تلتها نقاشات ثرية وجلسات أسئلة وأجوبة مع لجنة التحكيم.',
                 ],
             ],
             'photo' => $pics['ed1-attendees'],
+            'video' => [
+                'link'    => 'https://www.youtube.com/watch?v=O6S9pztSVaI',
+                'title'   => ['Marking a Milestone: RAI Cup Awards & 16 Years of A2K4D', 'محطة فارقة: جوائز كأس الذكاء الاصطناعي المسؤول و16 عامًا على تأسيس A2K4D'],
+                // The first paragraph of its YouTube caption.
+                'caption' => ['The American University in Cairo (AUC), represented by Access to Knowledge for Development (A2K4D) at the Onsi Sawiris School of Business, successfully hosted the Inaugural Responsible AI Cup Awards Ceremony on Sunday, January 18, 2026, at Founders Spaces in Downtown Cairo.', 'استضافت الجامعة الأمريكية بالقاهرة، ممثَّلةً في مركز إتاحة المعرفة من أجل التنمية (A2K4D) بكلية أنسي ساويرس لإدارة الأعمال، الحفل الأول لتوزيع جوائز كأس الذكاء الاصطناعي المسؤول يوم الأحد 18 يناير 2026 في مساحة فاوندَرْز، وسط القاهرة.'],
+            ],
             'figures' => [
                 ['41', ['applications', 'طلبًا']],
                 ['7', ['MENA countries', 'دول في المنطقة']],
                 ['8', ['sectors', 'قطاعات']],
                 ['4', ['finalists', 'شركات في المرحلة النهائية']],
             ],
-            'finalists_intro' => null,
+            'finalists_intro' => ['The finalists of the first edition of the Responsible AI Cup were:', 'الشركات المتأهلة للمرحلة النهائية في النسخة الأولى من كأس الذكاء الاصطناعي المسؤول:'],
             'finalists' => [
                 [
                     'name'    => 'Rology',
@@ -145,7 +158,7 @@
                 ['name' => ['Information Technology Industry Development Agency (ITIDA)', 'هيئة تنمية صناعة تكنولوجيا المعلومات (ITIDA)'], 'role' => null, 'logo' => 'img/partners/image21.png', 'mono' => 'ITIDA'],
                 ['name' => ['UNDP Egypt', 'برنامج الأمم المتحدة الإنمائي في مصر'], 'role' => null, 'logo' => 'img/partners/image23.png', 'mono' => 'UNDP'],
             ],
-            'judges_intro' => null,
+            'judges_intro' => ['The finalists were evaluated by a panel consisting of three members:', 'قيّمت الشركات المتأهلة لجنة تحكيم من ثلاثة أعضاء:'],
             'judges' => [
                 [
                     'name'  => ['Dr. Hoda Baraka', 'د. هدى بركة'],
@@ -175,15 +188,12 @@
             ],
             'testimonials' => [],
             'photos' => [
-                ['title' => null, 'items' => [
-                    $pics['ed1-attendees'],
-                    ['src' => 'first-edition/judges.jpg', 'alt' => ['The judges during the final pitches', 'لجنة التحكيم خلال العروض النهائية']],
-                    ['src' => 'first-edition/experts-and-judges.jpg', 'alt' => ['The experts and judges of RAI Cup 1.0', 'خبراء النسخة الأولى ولجنة تحكيمها']],
-                    ['src' => 'first-edition/first-place-rology.jpg', 'alt' => ['Rology receives the first-place award', 'فريق Rology يتسلّم جائزة المركز الأول']],
-                    ['src' => 'first-edition/second-place-zaher-ai.jpg', 'alt' => ['Zaher AI receives the second-place award', 'فريق Zaher AI يتسلّم جائزة المركز الثاني']],
-                    ['src' => 'first-edition/third-place.jpg', 'alt' => ['A finalist team receives its award', 'فريق متأهل يتسلّم جائزته']],
-                    $pics['ed1-workshop'],
-                ]],
+                ['src' => 'first-edition/judges.jpg', 'alt' => ['The judges during the final pitches', 'لجنة التحكيم خلال العروض النهائية']],
+                ['src' => 'first-edition/experts-and-judges.jpg', 'alt' => ['The experts and judges of RAI Cup 1.0', 'خبراء النسخة الأولى ولجنة تحكيمها']],
+                ['src' => 'first-edition/first-place-rology.jpg', 'alt' => ['Rology receives the first-place award', 'فريق Rology يتسلّم جائزة المركز الأول']],
+                ['src' => 'first-edition/second-place-zaher-ai.jpg', 'alt' => ['Zaher AI receives the second-place award', 'فريق Zaher AI يتسلّم جائزة المركز الثاني']],
+                ['src' => 'first-edition/third-place.jpg', 'alt' => ['A finalist team receives its award', 'فريق متأهل يتسلّم جائزته']],
+                $pics['ed1-workshop'],
             ],
             'more' => ['route' => 'news.rai-cup', 'text' => ['Read the awards ceremony announcement', 'اقرأ إعلان حفل توزيع الجوائز']],
         ],
@@ -207,6 +217,12 @@
                 ]],
             ],
             'photo' => $pics['ed2-attendees'],
+            'video' => [
+                'link'    => 'https://www.youtube.com/watch?v=ne0ht3Tz_9s',
+                'title'   => ['The Responsible AI Cup 2.0 has come to a successful close!', 'اختُتمت النسخة الثانية من كأس الذكاء الاصطناعي المسؤول بنجاح!'],
+                // The first paragraph of its YouTube caption.
+                'caption' => ['On November 24, 2026, the Access to Knowledge for Development Center (A2K4D), at the Onsi Sawiris School of Business, The American University in Cairo, hosted the Responsible AI Cup 2.0 Awards Ceremony, alongside the launch of the Responsible AI Toolkit.', 'في 24 نوفمبر 2026، استضاف مركز إتاحة المعرفة من أجل التنمية (A2K4D) بكلية أنسي ساويرس لإدارة الأعمال بالجامعة الأمريكية بالقاهرة حفل توزيع جوائز كأس الذكاء الاصطناعي المسؤول 2.0، إلى جانب إطلاق حقيبة أدوات الذكاء الاصطناعي المسؤول.'],
+            ],
             'figures' => [
                 ['200+', ['applications received', 'طلب مشاركة']],
                 ['11', ['MENA countries reached', 'دولة في المنطقة']],
@@ -229,7 +245,15 @@
                 ['USD 2,000', ['Third place', 'المركز الثالث']],
             ],
             'prizes_note' => ['The fourth and fifth places receive honorary awards.', 'ويحصل صاحبا المركزين الرابع والخامس على جوائز تقديرية.'],
-            'interviews' => [],
+            // In place order. Cluster and DJO are on the Observatory's YouTube
+            // channel; the others are Drive files until they are posted there.
+            'interviews' => [
+                ['link' => 'https://www.youtube.com/watch?v=x7CpwSX2rkQ', 'title' => ['Interview with Cluster', 'مقابلة مع Cluster']],
+                ['link' => 'https://www.youtube.com/watch?v=VSYoZpeVWec', 'title' => ['Interview with DJO', 'مقابلة مع DJO']],
+                ['link' => 'https://drive.google.com/file/d/1dQ7tHRWj-O4Vp_ffY-6OTwi61TLNFHLg/view', 'title' => ['Interview with AI SCADA', 'مقابلة مع AI SCADA']],
+                ['link' => 'https://drive.google.com/file/d/1l-4K1vzbF0Eiw7EswCVTLO6b91-m-RYn/view', 'title' => ['Interview with WEPATU', 'مقابلة مع WEPATU']],
+                ['link' => 'https://drive.google.com/file/d/15opnatjeA7SSxDoAeS5dc7rxT3mKcpn5/view', 'title' => ['Interview with O2 Media', 'مقابلة مع O2 Media']],
+            ],
             'partners' => [
                 ['name' => $mcit, 'role' => ['The RAI Cup 2.0 was held under its auspices', 'أُقيمت النسخة الثانية تحت رعايتها'], 'logo' => 'img/rai-cup/partners/mcit.png', 'mono' => 'MCIT'],
                 ['name' => ['Abdin’s Consultancy Group (ACG)', 'مجموعة عابدين الاستشارية (ACG)'], 'role' => ['Strategic Partner. It supported RAI Workshop 2, a two-day series led by Mr. Marwan Abdin.', 'شريك استراتيجي، دعم ورشة العمل الثانية، وهي سلسلة من يومين قدّمها السيد مروان عابدين.'], 'logo' => 'img/rai-cup/partners/acg.jpg', 'mono' => 'ACG'],
@@ -254,7 +278,7 @@
                 ],
                 [
                     'name'  => ['Dr. Nagla Rizk', 'د. نجلاء رزق'],
-                    'role'  => ['Non-voting judge. Professor of Economics and Founding Director of the Access to Knowledge for Development Center (A2K4D) and the MENA Observatory on Responsible AI, at the Onsi Sawiris School of Business, The American University in Cairo', 'عضوة في لجنة التحكيم دون حق التصويت. أستاذة الاقتصاد والمديرة المؤسِّسة لمركز الوصول إلى المعرفة من أجل التنمية (A2K4D) ومرصد الشرق الأوسط وشمال أفريقيا للذكاء الاصطناعي المسؤول، بكلية أنسي ساويرس لإدارة الأعمال، الجامعة الأمريكية بالقاهرة'],
+                    'role'  => ['Non-voting judge. Professor of Economics and Founding Director of the Access to Knowledge for Development Center (A2K4D) and the MENA Observatory on Responsible AI, at the Onsi Sawiris School of Business, The American University in Cairo', 'عضوة في لجنة التحكيم دون حق التصويت. أستاذة الاقتصاد والمديرة المؤسِّسة لمركز إتاحة المعرفة من أجل التنمية (A2K4D) ومرصد الشرق الأوسط وشمال أفريقيا للذكاء الاصطناعي المسؤول، بكلية أنسي ساويرس لإدارة الأعمال، الجامعة الأمريكية بالقاهرة'],
                     'photo' => null,
                 ],
             ],
@@ -336,20 +360,14 @@
                     ],
                 ],
             ],
+            // The ceremony, then the two workshops.
             'photos' => [
-                ['title' => ['RAI Workshop 1', 'ورشة العمل الأولى'], 'items' => [
-                    ['src' => 'second-edition/workshop-1-a.jpg', 'alt' => ['A session of the first RAI Cup 2.0 workshop', 'جلسة من ورشة العمل الأولى للنسخة الثانية']],
-                    ['src' => 'second-edition/workshop-1-b.jpg', 'alt' => ['Workshop participants at AUC Tahrir Campus', 'المشاركون في ورشة العمل بحرم الجامعة الأمريكية بالتحرير']],
-                    $pics['ed2-workshop1'],
-                ]],
-                ['title' => ['RAI Workshop 2, with Abdin’s Consultancy Group', 'ورشة العمل الثانية، بالتعاون مع مجموعة عابدين الاستشارية'], 'items' => [
-                    ['src' => 'second-edition/workshop-2-online.jpg', 'alt' => ['An online session of the second workshop, led by Marwan Abdin', 'جلسة عبر الإنترنت من ورشة العمل الثانية، قدّمها مروان عابدين']],
-                    $pics['ed2-workshop2'],
-                ]],
-                ['title' => ['Awards ceremony and Responsible AI Toolkit launch', 'حفل توزيع الجوائز وإطلاق حقيبة أدوات الذكاء الاصطناعي المسؤول'], 'items' => [
-                    $pics['ed2-attendees'],
-                    ['src' => 'second-edition/ceremony-attendees-2.jpg', 'alt' => ['A finalist team with its award, the judges and the A2K4D team', 'فريق متأهل مع جائزته ولجنة التحكيم وفريق مركز A2K4D']],
-                ]],
+                ['src' => 'second-edition/ceremony-attendees-2.jpg', 'alt' => ['A finalist team with its award, the judges and the A2K4D team', 'فريق متأهل مع جائزته ولجنة التحكيم وفريق مركز A2K4D']],
+                ['src' => 'second-edition/workshop-1-a.jpg', 'alt' => ['A session of the first RAI Cup 2.0 workshop', 'جلسة من ورشة العمل الأولى للنسخة الثانية']],
+                ['src' => 'second-edition/workshop-1-b.jpg', 'alt' => ['Workshop participants at AUC Tahrir Campus', 'المشاركون في ورشة العمل بحرم الجامعة الأمريكية بالتحرير']],
+                $pics['ed2-workshop1'],
+                ['src' => 'second-edition/workshop-2-online.jpg', 'alt' => ['An online session of the second workshop, led by Marwan Abdin', 'جلسة عبر الإنترنت من ورشة العمل الثانية، قدّمها مروان عابدين']],
+                $pics['ed2-workshop2'],
             ],
             'more' => null,
         ],
@@ -398,14 +416,39 @@
         ],
     ];
 
-    $videos = [
-        [
-            'link'  => 'https://www.youtube.com/watch?v=O6S9pztSVaI',
-            'title' => ['Marking a Milestone: RAI Cup Awards & 16 Years of A2K4D', 'محطة فارقة: جوائز كأس الذكاء الاصطناعي المسؤول و16 عامًا على تأسيس A2K4D'],
+    $t = fn (?array $pair) => $pair ? tr($pair[0], $pair[1]) : '';
+
+    // The carousels (Swiper): what each kind calls its slides, for the buttons
+    // and for Swiper's screen-reader messages (%s is the slide's number); the
+    // attributes that hand these to the script; and the row under a carousel
+    // that Swiper's navigation and pagination drive. The buttons carry their
+    // labels before the script runs.
+    $carouselLabels = [
+        'photo' => [
+            'prev'  => tr('Previous photo', 'الصورة السابقة'),
+            'next'  => tr('Next photo', 'الصورة التالية'),
+            'goto'  => tr('Go to photo %s', 'الانتقال إلى الصورة %s'),
+            'first' => tr('This is the first photo', 'هذه هي الصورة الأولى'),
+            'last'  => tr('This is the last photo', 'هذه هي الصورة الأخيرة'),
+        ],
+        'quote' => [
+            'prev'  => tr('Previous testimonial', 'الشهادة السابقة'),
+            'next'  => tr('Next testimonial', 'الشهادة التالية'),
+            'goto'  => tr('Go to testimonial %s', 'الانتقال إلى الشهادة %s'),
+            'first' => tr('This is the first testimonial', 'هذه هي الشهادة الأولى'),
+            'last'  => tr('This is the last testimonial', 'هذه هي الشهادة الأخيرة'),
         ],
     ];
-
-    $t = fn (?array $pair) => $pair ? tr($pair[0], $pair[1]) : '';
+    $carouselData = fn (array $labels) => new \Illuminate\Support\HtmlString(collect($labels)
+        ->map(fn ($text, $key) => 'data-' . $key . '="' . e($text) . '"')->implode(' '));
+    $chevron = fn (string $points) => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="' . $points . '"/></svg>';
+    $carouselControls = fn (array $labels) => new \Illuminate\Support\HtmlString(
+        '<div class="rc-carousel__controls">'
+        . '<button type="button" class="rc-carousel__btn rc-carousel__btn--prev" aria-label="' . e($labels['prev']) . '">' . $chevron('15 18 9 12 15 6') . '</button>'
+        . '<div class="rc-carousel__dots"></div>'
+        . '<button type="button" class="rc-carousel__btn rc-carousel__btn--next" aria-label="' . e($labels['next']) . '">' . $chevron('9 18 15 12 9 6') . '</button>'
+        . '</div>'
+    );
 
     // Two-letter initials for a judge without a photo: "Dr. Hoda Baraka" → "HB".
     $initials = function (string $name) {
@@ -421,8 +464,7 @@
     // Video cards reuse the Aswat model's embed and thumbnail rules. A video
     // that is also in Aswat comes from its record, so the thumbnail uploaded
     // there (Drive videos have no automatic one) shows here too.
-    $clipLinks = collect($editions)->flatMap(fn ($e) => array_column($e['interviews'], 'link'))
-        ->merge(array_column($videos, 'link'));
+    $clipLinks = collect($editions)->flatMap(fn ($e) => array_column(array_merge($e['video'] ? [$e['video']] : [], $e['interviews']), 'link'));
     $aswat = \App\Models\Aswat::whereIn('link', $clipLinks->all())->get()->keyBy('link');
     $video = fn (string $link) => $aswat->get($link)
         ?? (new \App\Models\Aswat)->forceFill(['link' => $link, 'thumbnail_image' => null]);
@@ -580,14 +622,25 @@
         @foreach($workshops as $workshop)
             <div class="rc-subsec">
                 <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ $t($workshop['title']) }}</h3>
-                <p class="rc-sec__lead rc-sec__lead--tight">{{ $t($workshop['text']) }}</p>
-                <div class="rc-photos">
-                    @foreach($workshop['photos'] as $photo)
-                        <a href="{{ asset('img/rai-cup/' . $photo['src']) }}" class="rc-photo js-media-open"
-                           data-image="{{ asset('img/rai-cup/' . $photo['src']) }}" data-title="{{ $t($photo['alt']) }}">
-                            <img src="{{ asset('img/rai-cup/thumbs/' . $photo['src']) }}" alt="{{ $t($photo['alt']) }}" loading="lazy">
-                        </a>
-                    @endforeach
+                <div class="rc-split">
+                    <p class="rc-sec__lead">{{ $t($workshop['text']) }}</p>
+                    <div class="rc-carousel swiper js-rc-carousel" {{ $carouselData($carouselLabels['photo']) }}>
+                        <div class="swiper-wrapper">
+                            @foreach($workshop['photos'] as $photo)
+                                <div class="swiper-slide">
+                                    <a href="{{ asset('img/rai-cup/' . $photo['src']) }}" class="rc-photo js-media-open"
+                                       data-image="{{ asset('img/rai-cup/' . $photo['src']) }}" data-title="{{ $t($photo['alt']) }}">
+                                        <img src="{{ asset('img/rai-cup/thumbs/' . $photo['src']) }}"
+                                             srcset="{{ asset('img/rai-cup/thumbs/' . $photo['src']) }} 640w, {{ asset('img/rai-cup/' . $photo['src']) }} 1600w"
+                                             sizes="(max-width: 992px) 100vw, 520px" alt="{{ $t($photo['alt']) }}" loading="lazy">
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                        @if(count($workshop['photos']) > 1)
+                            {{ $carouselControls($carouselLabels['photo']) }}
+                        @endif
+                    </div>
                 </div>
             </div>
         @endforeach
@@ -597,7 +650,7 @@
 
     {{-- ── One section per edition ── --}}
     @foreach($editions as $edition)
-        @php $letter = 'a'; @endphp
+        @php $gallery = collect($edition['photo'] ? [$edition['photo']] : [])->merge($edition['photos'])->unique('src')->values()->all(); @endphp
         <section class="rc-sec" id="{{ $edition['id'] }}" aria-labelledby="{{ $edition['id'] }}-title">
             <div class="rc-sec__head">
                 <span class="rc-sec__num" aria-hidden="true">{{ ++$sec }}</span>
@@ -607,26 +660,65 @@
                 </div>
             </div>
 
-            @foreach($edition['overview'] as $paragraph)
-                <p class="rc-sec__lead{{ $loop->last ? '' : ' rc-sec__lead--tight' }}">
-                    @isset($paragraph['html'])
-                        {!! $t($paragraph['html']) !!}
-                    @else
-                        {{ $t($paragraph) }}
-                    @endisset
-                </p>
-            @endforeach
+            {{-- The overview, with the edition's photos beside it --}}
+            <div class="rc-split rc-split--head">
+                <div>
+                    @foreach($edition['overview'] as $paragraph)
+                        <p class="rc-sec__lead{{ $loop->last ? '' : ' rc-sec__lead--tight' }}">
+                            @isset($paragraph['html'])
+                                {!! $t($paragraph['html']) !!}
+                            @else
+                                {{ $t($paragraph) }}
+                            @endisset
+                        </p>
+                    @endforeach
+                </div>
+                @if($gallery)
+                    <div class="rc-carousel swiper js-rc-carousel" {{ $carouselData($carouselLabels['photo']) }}>
+                        <div class="swiper-wrapper">
+                            @foreach($gallery as $photo)
+                                <div class="swiper-slide">
+                                    <a href="{{ asset('img/rai-cup/' . $photo['src']) }}" class="rc-photo js-media-open"
+                                       data-image="{{ asset('img/rai-cup/' . $photo['src']) }}" data-title="{{ $t($photo['alt']) }}">
+                                        <img src="{{ asset('img/rai-cup/thumbs/' . $photo['src']) }}"
+                                             srcset="{{ asset('img/rai-cup/thumbs/' . $photo['src']) }} 640w, {{ asset('img/rai-cup/' . $photo['src']) }} 1600w"
+                                             sizes="(max-width: 992px) 100vw, 520px" alt="{{ $t($photo['alt']) }}" loading="lazy">
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                        @if(count($gallery) > 1)
+                            {{ $carouselControls($carouselLabels['photo']) }}
+                        @endif
+                    </div>
+                @endif
+            </div>
 
-            @if($edition['photo'])
-                <a href="{{ asset('img/rai-cup/' . $edition['photo']['src']) }}" class="rc-photo rc-photo--feature js-media-open"
-                   data-image="{{ asset('img/rai-cup/' . $edition['photo']['src']) }}" data-title="{{ $t($edition['photo']['alt']) }}">
-                    <img src="{{ asset('img/rai-cup/' . $edition['photo']['src']) }}" alt="{{ $t($edition['photo']['alt']) }}" loading="lazy">
+            {{-- The edition's own video, large. YouTube's full-size thumbnail where it has one. --}}
+            @if($edition['video'])
+                @php
+                    $clip  = $video($edition['video']['link']);
+                    $thumb = $clip->thumbnail_url ? str_replace('/hqdefault.jpg', '/maxresdefault.jpg', $clip->thumbnail_url) : null;
+                @endphp
+                <a href="{{ $edition['video']['link'] }}" class="rc-video rc-video--feature js-media-open" target="_blank" rel="noopener"
+                   data-embed="{{ $clip->embed_url }}" data-title="{{ $t($edition['video']['title']) }}">
+                    <span class="rc-video__thumb">
+                        <img src="{{ $thumb ?: asset('img/card-placeholder.svg') }}" alt="" loading="lazy"
+                             onerror="this.onerror=null;this.src='{{ $clip->thumbnail_url ?: asset('img/card-placeholder.svg') }}'">
+                        <span class="rc-video__play" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" focusable="false"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                        </span>
+                    </span>
+                    <span class="rc-video__title">{{ $t($edition['video']['title']) }}</span>
+                    @if($edition['video']['caption'])
+                        <span class="rc-video__caption">{{ $t($edition['video']['caption']) }}</span>
+                    @endif
                 </a>
             @endif
 
             @if(!empty($edition['figures']))
-                <div class="rc-subsec">
-                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('In numbers', 'بالأرقام') }}</h3>
+                <div class="rc-subsec rc-subsec--flat">
+                    <h3 class="visually-hidden">{{ tr('In numbers', 'بالأرقام') }}</h3>
                     <div class="rc-figures">
                         @foreach($edition['figures'] as [$value, $label])
                             <div class="rc-figure">
@@ -639,8 +731,8 @@
             @endif
 
             @if(!empty($edition['finalists']))
-                <div class="rc-subsec">
-                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('Finalists', 'الفرق المتأهلة للمرحلة النهائية') }}</h3>
+                <div class="rc-subsec rc-subsec--flat">
+                    <h3 class="visually-hidden">{{ tr('Finalists', 'الفرق المتأهلة للمرحلة النهائية') }}</h3>
                     @if($edition['finalists_intro'])
                         <p class="rc-sec__lead rc-sec__lead--tight">{{ $t($edition['finalists_intro']) }}</p>
                     @endif
@@ -681,8 +773,8 @@
             @endif
 
             @if(!empty($edition['prizes']))
-                <div class="rc-subsec">
-                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('Prizes', 'الجوائز') }}</h3>
+                <div class="rc-subsec rc-subsec--flat">
+                    <h3 class="visually-hidden">{{ tr('Prizes', 'الجوائز') }}</h3>
                     <div class="rc-figures">
                         @foreach($edition['prizes'] as [$value, $label])
                             <div class="rc-figure">
@@ -698,8 +790,8 @@
             @endif
 
             @if(!empty($edition['interviews']))
-                <div class="rc-subsec">
-                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('Interviews', 'مقابلات') }}</h3>
+                <div class="rc-subsec rc-subsec--flat">
+                    <h3 class="visually-hidden">{{ tr('Interviews', 'مقابلات') }}</h3>
                     <div class="rc-videos">
                         @foreach($edition['interviews'] as $v)
                             @php $clip = $video($v['link']); @endphp
@@ -720,8 +812,8 @@
             @endif
 
             @if(!empty($edition['partners']))
-                <div class="rc-subsec">
-                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('Partners', 'الشركاء') }}</h3>
+                <div class="rc-subsec rc-subsec--flat">
+                    <h3 class="visually-hidden">{{ tr('Partners', 'الشركاء') }}</h3>
                     <ul class="rc-partners">
                         @foreach($edition['partners'] as $p)
                             <li class="rc-partner">
@@ -746,8 +838,8 @@
             {{-- The judges and the experts share the judge card. --}}
             @foreach(['judges' => ['Panel of judges', 'لجنة التحكيم'], 'experts' => ['Panel of experts', 'لجنة الخبراء']] as $panelKey => $panelHeading)
                 @if(!empty($edition[$panelKey]))
-                    <div class="rc-subsec">
-                        <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ $t($panelHeading) }}</h3>
+                    <div class="rc-subsec rc-subsec--flat">
+                        <h3 class="visually-hidden">{{ $t($panelHeading) }}</h3>
                         @if($edition[$panelKey . '_intro'])
                             <p class="rc-sec__lead rc-sec__lead--tight">{{ $t($edition[$panelKey . '_intro']) }}</p>
                         @endif
@@ -771,52 +863,43 @@
             @endforeach
 
             @if(!empty($edition['testimonials']))
-                <div class="rc-subsec">
-                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('Participant testimonials', 'شهادات المشاركين') }}</h3>
-                    <div class="rc-quotes">
-                        @foreach($edition['testimonials'] as $q)
-                            <figure class="rc-quote">
-                                <blockquote class="rc-quote__text">
-                                    @foreach($q['quote'] as $block)
-                                        @if(isset($block['list']))
-                                            <ul class="rc-list">
-                                                @foreach($block['list'] as $item)
-                                                    <li>{{ $t($item) }}</li>
-                                                @endforeach
-                                            </ul>
-                                        @else
-                                            <p>{{ $t($block) }}</p>
-                                        @endif
-                                    @endforeach
-                                </blockquote>
-                                <figcaption class="rc-quote__by">
-                                    <span class="rc-quote__name">{{ $t($q['name']) }}</span>
-                                    @if($q['role'])
-                                        <span class="rc-quote__role">{{ $t($q['role']) }}</span>
-                                    @endif
-                                </figcaption>
-                            </figure>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-
-            @if(!empty($edition['photos']))
-                <div class="rc-subsec">
-                    <h3 class="rc-subsec__heading"><span class="rc-subsec__letter" aria-hidden="true">{{ $letter++ }}</span> {{ tr('Photos', 'صور') }}</h3>
-                    @foreach($edition['photos'] as $group)
-                        @if($group['title'])
-                            <h4 class="rc-photos__group">{{ $t($group['title']) }}</h4>
-                        @endif
-                        <div class="rc-photos">
-                            @foreach($group['items'] as $photo)
-                                <a href="{{ asset('img/rai-cup/' . $photo['src']) }}" class="rc-photo js-media-open"
-                                   data-image="{{ asset('img/rai-cup/' . $photo['src']) }}" data-title="{{ $t($photo['alt']) }}">
-                                    <img src="{{ asset('img/rai-cup/thumbs/' . $photo['src']) }}" alt="{{ $t($photo['alt']) }}" loading="lazy">
-                                </a>
+                <div class="rc-subsec rc-subsec--flat">
+                    <h3 class="visually-hidden">{{ tr('Participant testimonials', 'شهادات المشاركين') }}</h3>
+                    {{-- Two cards a view from 768px, one below (data-per-view); each card
+                         keeps its own height, and the carousel takes the tallest in view
+                         (data-auto-height), so a long quote leaves no empty cards beside it --}}
+                    <div class="rc-carousel rc-carousel--quotes swiper js-rc-carousel" data-per-view="2" data-auto-height {{ $carouselData($carouselLabels['quote']) }}>
+                        <div class="swiper-wrapper">
+                            @foreach($edition['testimonials'] as $q)
+                                <div class="swiper-slide">
+                                    <figure class="rc-quote">
+                                        <blockquote class="rc-quote__text">
+                                            @foreach($q['quote'] as $block)
+                                                @if(isset($block['list']))
+                                                    <ul class="rc-list">
+                                                        @foreach($block['list'] as $item)
+                                                            <li>{{ $t($item) }}</li>
+                                                        @endforeach
+                                                    </ul>
+                                                @else
+                                                    <p>{{ $t($block) }}</p>
+                                                @endif
+                                            @endforeach
+                                        </blockquote>
+                                        <figcaption class="rc-quote__by">
+                                            <span class="rc-quote__name">{{ $t($q['name']) }}</span>
+                                            @if($q['role'])
+                                                <span class="rc-quote__role">{{ $t($q['role']) }}</span>
+                                            @endif
+                                        </figcaption>
+                                    </figure>
+                                </div>
                             @endforeach
                         </div>
-                    @endforeach
+                        @if(count($edition['testimonials']) > 1)
+                            {{ $carouselControls($carouselLabels['quote']) }}
+                        @endif
+                    </div>
                 </div>
             @endif
 
@@ -830,36 +913,6 @@
 
         <hr class="rc-divider">
     @endforeach
-
-    {{-- ── Videos ── --}}
-    <section class="rc-sec" id="videos" aria-labelledby="videos-title">
-        <div class="rc-sec__head">
-            <span class="rc-sec__num" aria-hidden="true">{{ ++$sec }}</span>
-            <div>
-                <h2 class="rc-sec__title" id="videos-title">{{ tr('Videos', 'فيديوهات') }}</h2>
-                <p class="rc-sec__sub">{{ tr('Recordings from the RAI Cup.', 'تسجيلات من كأس الذكاء الاصطناعي المسؤول.') }}</p>
-            </div>
-        </div>
-
-        <div class="rc-videos">
-            @foreach($videos as $v)
-                @php $clip = $video($v['link']); @endphp
-                <a href="{{ $v['link'] }}" class="rc-video js-media-open" target="_blank" rel="noopener"
-                   data-embed="{{ $clip->embed_url }}" data-title="{{ $t($v['title']) }}">
-                    <span class="rc-video__thumb">
-                        <img src="{{ $clip->thumbnail_url ?: asset('img/card-placeholder.svg') }}" alt="" loading="lazy"
-                             onerror="this.onerror=null;this.src='{{ asset('img/card-placeholder.svg') }}'">
-                        <span class="rc-video__play" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" focusable="false"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-                        </span>
-                    </span>
-                    <span class="rc-video__title">{{ $t($v['title']) }}</span>
-                </a>
-            @endforeach
-        </div>
-    </section>
-
-    <hr class="rc-divider">
 
     {{-- ── Blog posts (cross-posted: tagged "RAI Cup" in Blogs) ── --}}
     <section class="rc-sec" id="posts" aria-labelledby="posts-title">
@@ -1151,6 +1204,13 @@
         margin-inline-start: 1.4rem;
         margin-bottom: 1.75rem;
     }
+    /* A part of an edition: its heading is for screen readers only, so the
+       rail that ran down from the lettered heading goes with it */
+    .rc-subsec.rc-subsec--flat {
+        padding-inline-start: 0;
+        border-inline-start: 0;
+        margin-inline-start: 0;
+    }
     .rc-subsec__heading {
         display: flex;
         align-items: center;
@@ -1380,39 +1440,105 @@
         margin: 0;
     }
 
-    /* ── Photos and videos ── */
-    .rc-photos {
+    /* ── Text with photos beside it: an edition's overview, a workshop ── */
+    .rc-split {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: start;
     }
-    .rc-photo {
+    .rc-split--head { margin-bottom: 1.75rem; }
+    /* The grid's gap is the only space between the text and its photos */
+    .rc-split > .rc-sec__lead,
+    .rc-split > div > .rc-sec__lead:last-child { margin-bottom: 0; }
+
+    /* ── Carousels (Swiper 9). main.css styles every .swiper for a carousel
+       no page renders any more (orange numbered bullets, buttons in the flow,
+       white slides, 30px under the slides); this puts the page's look back. ── */
+    .rc-carousel { height: auto; }
+    .rc-carousel .swiper-wrapper { padding-bottom: 0; }
+    .rc-carousel .swiper-slide {
         display: block;
-        aspect-ratio: 4 / 3;
+        height: auto;
+        background: transparent;
+        font-size: inherit;
+    }
+    .rc-carousel__controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    .rc-carousel__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--rc-line);
+        background: #fff;
+        color: var(--menablue);
+        transition: background .3s ease, color .3s ease;
+    }
+    .rc-carousel__btn:hover,
+    .rc-carousel__btn:focus-visible { background: var(--menablue); color: #fff; }
+    .rc-carousel__btn:disabled { opacity: .35; cursor: default; background: #fff; color: var(--menablue); }
+    [dir="rtl"] .rc-carousel__btn svg { transform: scaleX(-1); }
+    .rc-carousel .rc-carousel__dots.swiper-pagination-bullets {
+        position: static;
+        width: auto;
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+    }
+    /* A ring in the muted text colour, filled blue for the slide in view */
+    .rc-carousel .rc-carousel__dots .swiper-pagination-bullet {
+        box-sizing: border-box;
+        width: 12px;
+        height: 12px;
+        margin: 0;
+        border-radius: 50%;
+        border: 2px solid var(--rc-muted);
+        background: transparent;
+        opacity: 1;
+        font-size: 0;
+        line-height: normal;
+    }
+    .rc-carousel .rc-carousel__dots .swiper-pagination-bullet-active {
+        border-color: var(--menablue);
+        background: var(--menablue);
+    }
+
+    /* A photo: in the 3:2 the camera took it in; it opens whole in the media modal */
+    .rc-photo {
+        position: relative;
+        display: block;
+        aspect-ratio: 3 / 2;
         border-radius: 10px;
         overflow: hidden;
         background: var(--rc-line);
-        transition: transform .3s ease, box-shadow .3s ease;
     }
-    .rc-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .rc-photo:hover,
-    .rc-photo:focus-visible { transform: translateY(-4px); box-shadow: var(--rc-shadow-hover); }
-    /* The photo under an edition's overview: the tile, at the overview's
-       width, in the 3:2 the camera took it in so it shows whole */
-    .rc-photo--feature {
-        max-width: 900px;
-        aspect-ratio: 3 / 2;
-        margin-bottom: 1.75rem;
+    /* No lift on hover: the carousel would clip it, and the layout's fade-in
+       animation holds `transform` on links and images anyway. The photo
+       brightens instead, and keyboard focus adds a gold ring inside it.
+       The ring is a layer above the image: the fade-in's held transform puts
+       the image on its own layer, which paints over the link's own outline. */
+    .rc-photo img { width: 100%; height: 100%; object-fit: cover; transition: filter .3s ease; }
+    .rc-photo:hover img,
+    .rc-photo:focus-visible img { filter: brightness(1.08); }
+    .rc-photo:focus-visible { outline: none; }
+    .rc-photo:focus-visible::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 3px var(--mena-gold);
+        pointer-events: none;
     }
-    /* A group's title in the photos (the phase and partner names' type) */
-    .rc-photos__group {
-        font-size: .95rem;
-        font-weight: 600;
-        line-height: 1.5;
-        color: var(--menablue);
-        margin: 0 0 .75rem;
-    }
-    .rc-photos + .rc-photos__group { margin-top: 1.5rem; }
 
     .rc-videos {
         display: grid;
@@ -1468,12 +1594,21 @@
         font-weight: 600;
         line-height: 1.5;
     }
+    /* An edition's own video, under its overview, at the lead text's 900px measure */
+    .rc-video--feature { max-width: 900px; margin-bottom: 1.75rem; }
+    .rc-video--feature .rc-video__title { padding-bottom: .25rem; }
+    /* Its caption (the partner role's type) */
+    .rc-video__caption {
+        padding: 0 1.25rem 1rem;
+        font-size: .82rem;
+        line-height: 1.55;
+        color: var(--rc-muted);
+    }
 
     .rc-more {
         display: inline-flex;
         align-items: center;
         gap: .5rem;
-        margin-inline-start: 2.9rem;
         background: var(--mena-gold);
         color: var(--menablue);
         padding: .75rem 1.5rem;
@@ -1523,14 +1658,9 @@
     }
 
     /* ── Testimonials (the finalist card's box, with the intro box's gold
-       edge on the side the text starts) ── */
-    .rc-quotes {
-        column-count: 2;
-        column-gap: 1.5rem;
-    }
+       edge on the side the text starts), a card a slide ── */
     .rc-quote {
-        break-inside: avoid;
-        margin: 0 0 1.5rem;
+        margin: 0;
         background: #fff;
         border: 1px solid var(--rc-line);
         border-inline-start: 4px solid var(--mena-gold);
@@ -1643,23 +1773,20 @@
     @media (max-width: 992px) {
         .rc-cards,
         .rc-videos { grid-template-columns: repeat(2, 1fr); }
-        .rc-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .rc-split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     }
     @media (max-width: 767px) {
         .rc-finalists,
         .rc-judges { grid-template-columns: 1fr; }
-        .rc-quotes { column-count: 1; }
     }
     @media (max-width: 576px) {
         .rc-cards,
         .rc-videos { grid-template-columns: 1fr; }
-        .rc-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .rc-hero { padding: 45px 0 75px; }
         .rc-intro { padding: 1.5rem 1.25rem; }
         .rc-intro__p { text-align: start; }
         .rc-subsec { padding-inline-start: 1rem; margin-inline-start: .8rem; }
         .rc-apply { flex-wrap: wrap; }
-        .rc-more { margin-inline-start: 0; }
         .rc-judge { align-items: flex-start; }
         .rc-judge__avatar { flex-basis: 72px; width: 72px; height: 72px; }
         .rc-judge__avatar--initials { font-size: 1.25rem; }
@@ -1668,3 +1795,58 @@
 
 @include('layouts.footers.guest.footer')
 @endsection
+
+@push('scripts')
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9.4.1/swiper-bundle.min.js"
+            integrity="sha384-hPkhOzAEx2ZcJuDkANAhjXmtEnqjkADleTxUbwTTJLmwmhV2F4/u6BOcnVL3xxqs" crossorigin="anonymous"></script>
+    <script>
+        // Every carousel on the page. data-per-view: the cards a view from 768px
+        // (one below); data-auto-height: the carousel takes the tallest slide in
+        // view; data-prev / -next / -goto / -first / -last: what the buttons and
+        // Swiper's screen-reader messages say (%s, the slide's number). No loop,
+        // so each slide is there once for a screen reader and the media modal.
+        (function () {
+            var slideIndex = '{' + '{index}}';
+
+            // The layout fades text and images in as they scroll into view, and
+            // a slide off to the side is not in view until it slides in. So the
+            // slides' content fades in with its carousel, once.
+            var fadeTargets = ['span', 'ul', 'img', 'p', 'a', 'h3', 'h4', 'button']
+                .map(function (tag) { return '.swiper-slide ' + tag; }).join(', ');
+            var fadeIn = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.querySelectorAll(fadeTargets).forEach(function (node) {
+                        node.classList.add('FadeInUp');
+                    });
+                    fadeIn.unobserve(entry.target);
+                });
+            });
+
+            document.querySelectorAll('.js-rc-carousel').forEach(function (el) {
+                var perView = parseInt(el.getAttribute('data-per-view') || '1', 10);
+                var breakpoints = {};
+                if (perView > 1) breakpoints[768] = { slidesPerView: perView };
+                new Swiper(el, {
+                    slidesPerView: 1,
+                    spaceBetween: 24,
+                    breakpoints: breakpoints,
+                    autoHeight: el.hasAttribute('data-auto-height'),
+                    navigation: {
+                        prevEl: el.querySelector('.rc-carousel__btn--prev'),
+                        nextEl: el.querySelector('.rc-carousel__btn--next'),
+                    },
+                    pagination: { el: el.querySelector('.rc-carousel__dots'), clickable: true },
+                    a11y: {
+                        prevSlideMessage: el.getAttribute('data-prev'),
+                        nextSlideMessage: el.getAttribute('data-next'),
+                        firstSlideMessage: el.getAttribute('data-first'),
+                        lastSlideMessage: el.getAttribute('data-last'),
+                        paginationBulletMessage: (el.getAttribute('data-goto') || '').replace('%s', slideIndex),
+                    },
+                });
+                fadeIn.observe(el);
+            });
+        })();
+    </script>
+@endpush
