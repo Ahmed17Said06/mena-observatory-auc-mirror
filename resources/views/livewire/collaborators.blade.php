@@ -231,7 +231,7 @@ a.pt-cap:hover { color: var(--p-gold-d); text-decoration: underline; }
                     <div class="pt-logo"><img src="/img/partners/image18.png" alt="Ideas GYM Studio"></div>
                     <div class="pt-logo"><img src="/img/partners/image19.png" alt="Shamseya"></div>
                     <div class="pt-logo"><img src="/img/partners/image20.png" alt="Masaar"></div>
-                    <div class="pt-logo"><img src="/img/partners/image21.png" alt="ITIDA"></div>
+                    <div class="pt-logo"><img src="{{ tr('/img/partners/image21.png', '/img/partners/image21-ar.png') }}" alt="ITIDA"></div>
                     <div class="pt-logo"><img src="/img/partners/image22.png" alt="Microsoft"></div>
                     <div class="pt-logo"><img src="/img/partners/image23.png" alt="UNDP Egypt"></div>
                     <div class="pt-logo"><img src="/img/partners/image24.png" alt="CCCPA"></div>
@@ -286,6 +286,7 @@ a.pt-cap:hover { color: var(--p-gold-d); text-decoration: underline; }
                     <div class="pt-logo"><img src="/img/partners/image73.jpg" alt="GIZ"></div>
                     <div class="pt-logo"><img src="/img/partners/image75.png" alt="Anna Lindh Foundation"></div>
                     <div class="pt-logo"><img src="/img/partners/image87.png" alt="Abdin's Consultancy Group (ACG)"></div>
+                    <div class="pt-logo"><img src="/img/partners/image88.png" alt="Ministry of Communications and Information Technology (MCIT)"></div>
                 </div>
             </div>
 

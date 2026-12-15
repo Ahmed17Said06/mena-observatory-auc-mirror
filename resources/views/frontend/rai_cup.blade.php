@@ -23,7 +23,8 @@
      *   prizes      [amount, [place]], with prizes_note
      *   interviews  link (YouTube or Google Drive), title. A video (this or `video`)
      *               that is also in Aswat shows that record's thumbnail
-     *   partners    name, role (or null), logo (a path under public/, or null),
+     *   partners    name, role (or null), logo (a path under public/, an [en, ar]
+     *               pair of paths for a logo with words in each language, or null),
      *               mono (the letters shown without a logo)
      *   judges, experts  name, role, photo (under public/img/rai-cup/judges/, or null
      *               for initials)
@@ -154,8 +155,8 @@
                 ['link' => 'https://drive.google.com/file/d/18tFJvt0zspM_1RQuXng4L6tiEBupBoxp/view', 'title' => ['Interview with Rology', 'مقابلة مع Rology']],
             ],
             'partners' => [
-                ['name' => $mcit, 'role' => null, 'logo' => 'img/rai-cup/partners/mcit.png', 'mono' => 'MCIT'],
-                ['name' => ['Information Technology Industry Development Agency (ITIDA)', 'هيئة تنمية صناعة تكنولوجيا المعلومات (ITIDA)'], 'role' => null, 'logo' => 'img/partners/image21.png', 'mono' => 'ITIDA'],
+                ['name' => $mcit, 'role' => null, 'logo' => 'img/partners/image88.png', 'mono' => 'MCIT'],
+                ['name' => ['Information Technology Industry Development Agency (ITIDA)', 'هيئة تنمية صناعة تكنولوجيا المعلومات (ITIDA)'], 'role' => null, 'logo' => ['img/partners/image21.png', 'img/partners/image21-ar.png'], 'mono' => 'ITIDA'],
                 ['name' => ['UNDP Egypt', 'برنامج الأمم المتحدة الإنمائي في مصر'], 'role' => null, 'logo' => 'img/partners/image23.png', 'mono' => 'UNDP'],
             ],
             'judges_intro' => ['The finalists were evaluated by a panel consisting of three members:', 'قيّمت الشركات المتأهلة لجنة تحكيم من ثلاثة أعضاء:'],
@@ -255,7 +256,7 @@
                 ['link' => 'https://drive.google.com/file/d/15opnatjeA7SSxDoAeS5dc7rxT3mKcpn5/view', 'title' => ['Interview with O2 Media', 'مقابلة مع O2 Media']],
             ],
             'partners' => [
-                ['name' => $mcit, 'role' => ['The RAI Cup 2.0 was held under its auspices', 'أُقيمت النسخة الثانية تحت رعايتها'], 'logo' => 'img/rai-cup/partners/mcit.png', 'mono' => 'MCIT'],
+                ['name' => $mcit, 'role' => ['The RAI Cup 2.0 was held under its auspices', 'أُقيمت النسخة الثانية تحت رعايتها'], 'logo' => 'img/partners/image88.png', 'mono' => 'MCIT'],
                 ['name' => ['Abdin’s Consultancy Group (ACG)', 'مجموعة عابدين الاستشارية (ACG)'], 'role' => ['Strategic Partner. It supported RAI Workshop 2, a two-day series led by Mr. Marwan Abdin.', 'شريك استراتيجي، دعم ورشة العمل الثانية، وهي سلسلة من يومين قدّمها السيد مروان عابدين.'], 'logo' => 'img/rai-cup/partners/acg.jpg', 'mono' => 'ACG'],
                 ['name' => ['EuroMed AI', 'EuroMed AI'], 'role' => ['Ecosystem Partner', 'شريك المنظومة'], 'logo' => 'img/rai-cup/partners/euromed-ai.png', 'mono' => 'EMAI'],
             ],
@@ -819,7 +820,7 @@
                             <li class="rc-partner">
                                 {{-- The name sits beside the logo, so the logo is decorative. --}}
                                 @if($p['logo'])
-                                    <div class="rc-partner__logo"><img src="{{ asset($p['logo']) }}" alt="" loading="lazy"></div>
+                                    <div class="rc-partner__logo"><img src="{{ asset(is_array($p['logo']) ? $t($p['logo']) : $p['logo']) }}" alt="" loading="lazy"></div>
                                 @else
                                     <div class="rc-partner__logo rc-partner__logo--mono" aria-hidden="true">{{ $p['mono'] }}</div>
                                 @endif
