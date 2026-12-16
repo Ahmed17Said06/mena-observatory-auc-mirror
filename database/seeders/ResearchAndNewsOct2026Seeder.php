@@ -26,12 +26,15 @@ use Illuminate\Support\Str;
  */
 class ResearchAndNewsOct2026Seeder extends Seeder
 {
+    /** The sheet's rows to publish; a later edition's seeder points this at its own file. */
+    protected string $asset = 'seeders/assets/research_and_news_2026_10.json';
+
     private array $created = ['news' => 0, 'regional' => 0, 'global' => 0];
     private array $skipped = ['news' => 0, 'regional' => 0, 'global' => 0];
 
     public function run(): void
     {
-        $data = json_decode(file_get_contents(database_path('seeders/assets/research_and_news_2026_10.json')), true);
+        $data = json_decode(file_get_contents(database_path($this->asset)), true);
 
         foreach ($data['news'] as $n) {
             $this->addNews($n);
