@@ -19,13 +19,20 @@ use Illuminate\Support\Facades\Storage;
  *     php artisan aswat:extract-thumbs --only=<fileid> # one
  *     php artisan aswat:extract-thumbs --force         # re-extract even if present,
  *                                                      # including hand-picked thumbnails
+ *
+ * Drive videos shown on a page without an Aswat record (the RAI Cup 2.0
+ * interviews) get a frame the same way, saved as aswat_thumbs/<fileid>.jpg,
+ * which that page picks up. Their first seconds are a title card, so skip it:
+ *     php artisan aswat:extract-thumbs --drive=<fileid> --drive=<fileid> --seek=20
  */
 class ExtractAswatThumbnails extends Command
 {
     protected $signature = 'aswat:extract-thumbs
         {--only= : Limit to a single Drive file id}
         {--force : Re-extract even if a local thumbnail already exists}
-        {--frames=300 : How many frames ffmpeg analyses to pick a representative one}';
+        {--frames=300 : How many frames ffmpeg analyses to pick a representative one}
+        {--drive=* : Drive file ids with no Aswat record; saves aswat_thumbs/<id>.jpg}
+        {--seek=0 : Seconds of the video to skip before picking the frame}';
 
     protected $description = 'Download Drive aswat videos and extract a real thumbnail frame with ffmpeg';
 
@@ -47,11 +54,37 @@ class ExtractAswatThumbnails extends Command
         $thumbDir = 'aswat_thumbs';
         $disk->makeDirectory($thumbDir);
 
-        $aswats = Aswat::where('link', 'like', '%drive.google.com/file/%')->get();
+        $seek = max(0, (int) $this->option('seek'));
 
         $done = 0;
         $skipped = 0;
         $failed = [];
+
+        if ($driveIds = $this->option('drive')) {
+            foreach ($driveIds as $id) {
+                if (!preg_match('~^[A-Za-z0-9_-]+$~', $id)) {
+                    $failed[$id] = 'not a Drive file id';
+                    continue;
+                }
+                $thumbRel = $thumbDir . '/' . $id . '.jpg';
+                if (!$force && $disk->exists($thumbRel) && filesize($disk->path($thumbRel)) > 15000) {
+                    $this->line("  skip (already good): {$id}");
+                    $skipped++;
+                    continue;
+                }
+                $this->line("  processing: {$id}");
+                if ($why = $this->extractFrame($id, $disk->path($thumbRel), $frames, $seek)) {
+                    $failed[$id] = $why;
+                    $this->error("    {$why}");
+                    continue;
+                }
+                $done++;
+                $this->info("    saved {$thumbRel} (" . filesize($disk->path($thumbRel)) . " bytes)");
+            }
+            return $this->report($done, $skipped, $failed);
+        }
+
+        $aswats = Aswat::where('link', 'like', '%drive.google.com/file/%')->get();
 
         foreach ($aswats as $a) {
             if (!preg_match('~drive\.google\.com/file/(?:u/\d+/)?d/([A-Za-z0-9_-]+)~', $a->link, $m)) {
@@ -82,38 +115,9 @@ class ExtractAswatThumbnails extends Command
 
             $this->line("  processing: {$a->title}  ({$id})");
 
-            $tmpVideo = sys_get_temp_dir() . '/aswat_' . $id . '.m4v';
-            $url = 'https://drive.usercontent.google.com/download?id=' . $id . '&export=download&confirm=t';
-
-            // Download the video (curl handles redirects + the confirm page).
-            $dl = sprintf(
-                'curl -sL -A %s -o %s %s',
-                escapeshellarg('Mozilla/5.0'),
-                escapeshellarg($tmpVideo),
-                escapeshellarg($url)
-            );
-            exec($dl . ' 2>&1', $dlOut, $dlCode);
-
-            if ($dlCode !== 0 || !is_file($tmpVideo) || filesize($tmpVideo) < 100000) {
-                $failed[$id] = 'download failed (' . (is_file($tmpVideo) ? filesize($tmpVideo) . ' bytes' : 'no file') . ')';
-                $this->error("    download failed");
-                @unlink($tmpVideo);
-                continue;
-            }
-
-            // Pick a representative frame (avoids black fade-in frames) and scale.
-            $ff = sprintf(
-                'ffmpeg -y -i %s -vf %s -frames:v 1 -q:v 3 %s',
-                escapeshellarg($tmpVideo),
-                escapeshellarg('thumbnail=' . $frames . ',scale=1000:-1'),
-                escapeshellarg($thumbAbs)
-            );
-            exec($ff . ' 2>&1', $ffOut, $ffCode);
-            @unlink($tmpVideo);
-
-            if ($ffCode !== 0 || !is_file($thumbAbs) || filesize($thumbAbs) < 5000) {
-                $failed[$id] = 'ffmpeg failed';
-                $this->error("    ffmpeg failed");
+            if ($why = $this->extractFrame($id, $thumbAbs, $frames, $seek)) {
+                $failed[$id] = $why;
+                $this->error("    {$why}");
                 continue;
             }
 
@@ -123,6 +127,53 @@ class ExtractAswatThumbnails extends Command
             $this->info("    saved {$thumbRel} (" . filesize($thumbAbs) . " bytes)");
         }
 
+        return $this->report($done, $skipped, $failed);
+    }
+
+    /**
+     * Download a Drive video and write a representative frame to $thumbAbs.
+     * Returns null on success, or why it failed.
+     */
+    private function extractFrame(string $id, string $thumbAbs, int $frames, int $seek): ?string
+    {
+        $tmpVideo = sys_get_temp_dir() . '/aswat_' . $id . '.m4v';
+        $url = 'https://drive.usercontent.google.com/download?id=' . $id . '&export=download&confirm=t';
+
+        // Download the video (curl handles redirects + the confirm page).
+        $dl = sprintf(
+            'curl -sL -A %s -o %s %s',
+            escapeshellarg('Mozilla/5.0'),
+            escapeshellarg($tmpVideo),
+            escapeshellarg($url)
+        );
+        exec($dl . ' 2>&1', $dlOut, $dlCode);
+
+        if ($dlCode !== 0 || !is_file($tmpVideo) || filesize($tmpVideo) < 100000) {
+            $why = 'download failed (' . (is_file($tmpVideo) ? filesize($tmpVideo) . ' bytes' : 'no file') . ')';
+            @unlink($tmpVideo);
+            return $why;
+        }
+
+        // Pick a representative frame (avoids black fade-in frames) and scale.
+        $ff = sprintf(
+            'ffmpeg -y %s-i %s -vf %s -frames:v 1 -q:v 3 %s',
+            $seek > 0 ? '-ss ' . $seek . ' ' : '',
+            escapeshellarg($tmpVideo),
+            escapeshellarg('thumbnail=' . $frames . ',scale=1000:-1'),
+            escapeshellarg($thumbAbs)
+        );
+        exec($ff . ' 2>&1', $ffOut, $ffCode);
+        @unlink($tmpVideo);
+
+        if ($ffCode !== 0 || !is_file($thumbAbs) || filesize($thumbAbs) < 5000) {
+            return 'ffmpeg failed';
+        }
+
+        return null;
+    }
+
+    private function report(int $done, int $skipped, array $failed): int
+    {
         $this->newLine();
         $this->info("Extracted: {$done}  |  Skipped: {$skipped}  |  Failed: " . count($failed));
         foreach ($failed as $id => $why) {

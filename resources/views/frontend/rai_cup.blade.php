@@ -464,11 +464,20 @@
 
     // Video cards reuse the Aswat model's embed and thumbnail rules. A video
     // that is also in Aswat comes from its record, so the thumbnail uploaded
-    // there (Drive videos have no automatic one) shows here too.
+    // there (Drive videos have no automatic one) shows here too. A Drive video
+    // with no Aswat record shows the frame `aswat:extract-thumbs --drive=<id>`
+    // saved for it, if there is one.
     $clipLinks = collect($editions)->flatMap(fn ($e) => array_column(array_merge($e['video'] ? [$e['video']] : [], $e['interviews']), 'link'));
     $aswat = \App\Models\Aswat::whereIn('link', $clipLinks->all())->get()->keyBy('link');
+    $driveFrame = function (string $link) {
+        if (!preg_match('~drive\.google\.com/file/(?:u/\d+/)?d/([A-Za-z0-9_-]+)~', $link, $m)) {
+            return null;
+        }
+        $frame = 'aswat_thumbs/' . $m[1] . '.jpg';
+        return \Illuminate\Support\Facades\Storage::disk('public')->exists($frame) ? $frame : null;
+    };
     $video = fn (string $link) => $aswat->get($link)
-        ?? (new \App\Models\Aswat)->forceFill(['link' => $link, 'thumbnail_image' => null]);
+        ?? (new \App\Models\Aswat)->forceFill(['link' => $link, 'thumbnail_image' => $driveFrame($link)]);
 
     // "In the news": the RAI Cup news items, the first edition's ceremony
     // announcement (a page of its own, not a News row), and MCIT's two pages
