@@ -14,7 +14,8 @@ use Illuminate\Support\Str;
  *
  *   1. A stored PDF (en_pdf / ar_pdf / first pdfFiles entry) → render page 1
  *      with poppler's `pdftoppm` (same look as a uploaded PDF-first-page cover).
- *   2. Otherwise an external HTML link (data_link) → scrape its og:image.
+ *   2. Otherwise the external link (data_link) → scrape its og:image, or render
+ *      page 1 when the link serves a PDF without ".pdf" in its name.
  *
  * Idempotent: only fills rows whose `image` is empty (unless --force) and writes
  * a deterministic repo_covers/<id>.jpg. Covers stay overridable in Filament.
@@ -86,14 +87,31 @@ class FetchRepoCovers extends Command
                 }
             }
 
-            // 2) og:image from external link
+            // 2) the external link: its og:image, or page 1 when it serves a PDF
+            //    under a name without ".pdf" (download endpoints, document ids)
             if (! $stored && ($source === 'all' || $source === 'link')) {
                 $link = trim((string) $repo->data_link);
-                $isHtml = Str::startsWith($link, ['http://', 'https://'])
+                $isPage = Str::startsWith($link, ['http://', 'https://'])
                     && ! Str::endsWith(strtolower(parse_url($link, PHP_URL_PATH) ?? ''), '.pdf');
-                if ($isHtml) {
-                    $imageUrl = $this->discoverImageUrl($link);
-                    if ($imageUrl) {
+                if ($isPage) {
+                    $found = $this->inspectLink($link);
+                    $imageUrl = $found['image'] ?? null;
+                    if (isset($found['pdf'])) {
+                        if ($hasPoppler && ! $dryRun) {
+                            $stored = $this->renderPdfCover($found['pdf'], $found['pdf'], $repo->id, $disk);
+                            if (! $stored) {
+                                $this->warn("      pdf render failed: {$link}");
+                            }
+                        } else {
+                            @unlink($found['pdf']);
+                            if ($hasPoppler) {
+                                $this->line("      would render linked PDF page 1: {$link}");
+                                $done++;
+                                continue;
+                            }
+                        }
+                    }
+                    if (! $stored && $imageUrl) {
                         if ($dryRun) {
                             $this->line("      would scrape og:image: {$imageUrl}");
                             $done++;
@@ -225,11 +243,14 @@ class FetchRepoCovers extends Command
         return is_file($finalAbs) ? $rel : null;
     }
 
-    /** Fetch the page and extract an og:image / twitter:image URL (absolute). */
-    private function discoverImageUrl(string $pageUrl): ?string
+    /**
+     * Fetch the link once. Returns ['image' => og:image / twitter:image URL] for
+     * a page, ['pdf' => temp file path] when the link serves a PDF, or null.
+     */
+    private function inspectLink(string $pageUrl): ?array
     {
         if (preg_match('~(?:youtube\.com/(?:watch\?v=|embed/)|youtu\.be/)([A-Za-z0-9_-]{11})~', $pageUrl, $yt)) {
-            return 'https://img.youtube.com/vi/' . $yt[1] . '/hqdefault.jpg';
+            return ['image' => 'https://img.youtube.com/vi/' . $yt[1] . '/hqdefault.jpg'];
         }
 
         try {
@@ -246,6 +267,13 @@ class FetchRepoCovers extends Command
         }
         $html = $res->body();
 
+        if (str_starts_with($html, '%PDF')) {
+            $base = tempnam(sys_get_temp_dir(), 'repopdf_');
+            @unlink($base);
+            file_put_contents($base . '.pdf', $html);
+            return ['pdf' => $base . '.pdf'];
+        }
+
         $patterns = [
             '~<meta[^>]+(?:property|name)=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)["\']~i',
             '~<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image["\']~i',
@@ -254,7 +282,8 @@ class FetchRepoCovers extends Command
         ];
         foreach ($patterns as $p) {
             if (preg_match($p, $html, $m)) {
-                return $this->absoluteUrl(html_entity_decode(trim($m[1])), $pageUrl);
+                $url = $this->absoluteUrl(html_entity_decode(trim($m[1])), $pageUrl);
+                return $url ? ['image' => $url] : null;
             }
         }
         return null;
