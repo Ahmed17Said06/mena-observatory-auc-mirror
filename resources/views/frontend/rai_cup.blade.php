@@ -233,12 +233,12 @@
             ],
             'finalists_intro' => ['The finalists of the second edition of the Responsible AI Cup were:', 'الشركات المتأهلة للمرحلة النهائية في النسخة الثانية من كأس الذكاء الاصطناعي المسؤول:'],
             'finalists' => [
-                ['name' => 'Cluster', 'initial' => 'C', 'place' => ['First place', 'المركز الأول'], 'sector' => ['HealthTech', 'التكنولوجيا الصحية'], 'country' => ['Egypt', 'مصر'], 'desc' => null, 'logo' => null],
-                ['name' => 'DJO', 'initial' => 'D', 'place' => ['Second place', 'المركز الثاني'], 'sector' => ['Media', 'الإعلام'], 'country' => ['Tunisia', 'تونس'], 'desc' => null, 'logo' => null],
-                ['name' => 'AI SCADA', 'initial' => 'A', 'place' => ['Third place', 'المركز الثالث'], 'sector' => ['Manufacturing', 'التصنيع'], 'country' => ['Egypt', 'مصر'], 'desc' => null, 'logo' => null],
-                ['name' => 'WEPATU', 'initial' => 'W', 'place' => ['Fourth place', 'المركز الرابع'], 'sector' => ['Tourism', 'السياحة'], 'country' => ['Egypt', 'مصر'], 'desc' => null, 'logo' => null],
-                ['name' => 'PlantPal', 'initial' => 'P', 'place' => ['Fifth place', 'المركز الخامس'], 'sector' => ['Agritech', 'التكنولوجيا الزراعية'], 'country' => ['Lebanon', 'لبنان'], 'desc' => null, 'logo' => null],
-                ['name' => 'O2 Media', 'initial' => 'O', 'place' => ['Sixth place', 'المركز السادس'], 'sector' => ['Media', 'الإعلام'], 'country' => ['Egypt', 'مصر'], 'desc' => null, 'logo' => null],
+                ['name' => 'Cluster', 'initial' => 'C', 'place' => ['First place', 'المركز الأول'], 'sector' => ['HealthTech', 'التكنولوجيا الصحية'], 'country' => ['Egypt', 'مصر'], 'desc' => null, 'logo' => 'cluster.png'],
+                ['name' => 'DJO', 'initial' => 'D', 'place' => ['Second place', 'المركز الثاني'], 'sector' => ['Media', 'الإعلام'], 'country' => ['Tunisia', 'تونس'], 'desc' => null, 'logo' => 'djo.png'],
+                ['name' => 'AI SCADA', 'initial' => 'A', 'place' => ['Third place', 'المركز الثالث'], 'sector' => ['Manufacturing', 'التصنيع'], 'country' => ['Egypt', 'مصر'], 'desc' => null, 'logo' => 'ai-scada.png'],
+                ['name' => 'WEPATU', 'initial' => 'W', 'place' => ['Fourth place', 'المركز الرابع'], 'sector' => ['Tourism', 'السياحة'], 'country' => ['Egypt', 'مصر'], 'desc' => null, 'logo' => 'wepatu.png'],
+                ['name' => 'PlantPal', 'initial' => 'P', 'place' => ['Fifth place', 'المركز الخامس'], 'sector' => ['Agritech', 'التكنولوجيا الزراعية'], 'country' => ['Lebanon', 'لبنان'], 'desc' => null, 'logo' => 'plantpal.png'],
+                ['name' => 'O2 Media', 'initial' => 'O', 'place' => ['Sixth place', 'المركز السادس'], 'sector' => ['Media', 'الإعلام'], 'country' => ['Egypt', 'مصر'], 'desc' => null, 'logo' => 'o2-media.png'],
             ],
             'prizes' => [
                 ['USD 4,000', ['First place', 'المركز الأول']],
