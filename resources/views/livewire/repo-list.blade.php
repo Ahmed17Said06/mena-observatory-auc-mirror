@@ -577,12 +577,26 @@
         align-items: center;
         justify-content: center;
         gap: .5rem;
+        padding: .95rem 1.1rem;
         background:
             radial-gradient(circle at 30% 20%, rgba(250,175,28,.08) 0%, transparent 55%),
             linear-gradient(135deg, #eef1f6 0%, #e3e8f0 100%);
         color: #022448;
     }
-    .kh-card-img-placeholder svg { opacity: .55; }
+    /* A resource with no cover shows its own title here, clamped like .kh-card-desc. */
+    .kh-ph-title {
+        font-size: .8rem;
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--kh-navy);
+        text-align: center;
+        max-width: 100%;
+        overflow-wrap: break-word;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
     .kh-ph-bar {
         width: 26px;
         height: 3px;
@@ -820,6 +834,8 @@
             grid-template-columns: 110px 1fr;
         }
         .kh-card-img, .kh-card-img-placeholder { min-height: 110px; }
+        .kh-card-img-placeholder { padding: .75rem .85rem; }
+        .kh-ph-title { font-size: .65rem; }
         .kh-card-body { padding: .75rem .85rem; }
         .kh-card-title { font-size: .92rem; }
     }
