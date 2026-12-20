@@ -40,6 +40,7 @@
      *
      * $opening is the video above the intro: link, title, caption, and poster (a
      * frame of it, stored like a photo: the video itself starts on a blank slate).
+     * $introPhoto is the photo under the intro.
      */
     $opening = [
         'link'    => 'https://drive.google.com/file/d/16BWMby6C-GwEDWpJFqWc56gvJ8mUtjlr/view',
@@ -53,8 +54,9 @@
         'ed1-workshop'  => ['src' => 'first-edition/workshop.jpg', 'alt' => ['Participants and trainers at a RAI Cup 1.0 workshop', 'المشاركون والمدربون في إحدى ورش عمل النسخة الأولى']],
         'ed2-workshop1' => ['src' => 'second-edition/workshop-1-c.jpg', 'alt' => ['Participants and trainers at the first RAI Cup 2.0 workshop', 'المشاركون والمدربون في ورشة العمل الأولى للنسخة الثانية']],
         'ed2-workshop2' => ['src' => 'second-edition/workshop-2-group.jpg', 'alt' => ['Participants in the second workshop, with Abdin’s Consultancy Group', 'المشاركون في ورشة العمل الثانية مع مجموعة عابدين الاستشارية']],
-        'ed2-attendees' => ['src' => 'second-edition/ceremony-attendees-1.jpg', 'alt' => ['Participants, judges, guests and the A2K4D team at the RAI Cup 2.0 awards ceremony', 'المشاركون ولجنة التحكيم والضيوف وفريق مركز A2K4D في حفل توزيع جوائز النسخة الثانية']],
     ];
+
+    $introPhoto = ['src' => 'second-edition/ceremony-attendees-1.jpg', 'alt' => ['Participants, judges, guests and the A2K4D team at the RAI Cup 2.0 awards ceremony', 'المشاركون ولجنة التحكيم والضيوف وفريق مركز A2K4D في حفل توزيع جوائز النسخة الثانية']];
 
     // The experts who served on both editions' panels.
     $marwaSoudi = [
@@ -227,7 +229,7 @@
                     'وأُقيمت النسخة الثانية تحت رعاية <a href="https://mcit.gov.eg/en/Media_Center/Latest_News/News/116378" target="_blank" rel="noopener">وزارة الاتصالات وتكنولوجيا المعلومات المصرية</a>، وبالشراكة مع <a href="https://acgconsulting.ai/" target="_blank" rel="noopener">مجموعة عابدين الاستشارية</a> و<a href="https://euromedai.org/en/" target="_blank" rel="noopener">EuroMed AI</a>.',
                 ]],
             ],
-            'photo' => $pics['ed2-attendees'],
+            'photo' => null, // the group photo is under the intro
             'video' => [
                 'link'    => 'https://www.youtube.com/watch?v=ne0ht3Tz_9s',
                 'title'   => ['The Responsible AI Cup 2.0 has come to a successful close!', 'اختُتمت النسخة الثانية من كأس الذكاء الاصطناعي المسؤول بنجاح!'],
@@ -315,7 +317,7 @@
                     'name'  => ['Waleed El Naggar', 'وليد النجار'],
                     'role'  => ['Founder of OpsHub and CTO at O2 Media', 'مؤسس OpsHub والرئيس التقني لشركة O2 Media'],
                     'quote' => [
-                        ['Thank you to Dr. Nagla and the whole A2K4D team. I want to be specific about what the Cup gave us, because it changed our system and not only our slides. The self-assessment made us check each of the nine principles against what OpsHub really does, and show evidence for it. That exercise turned “responsible AI” from a sentence we agreed with into things we could test. Because of it:', 'شكرًا للدكتورة نجلاء ولفريق مركز A2K4D بأكمله. أودّ أن أكون محددًا بشأن ما قدّمته لنا المسابقة، لأنها غيّرت نظامنا نفسه لا عروضنا التقديمية فحسب. فقد دفعنا التقييم الذاتي إلى مراجعة كل مبدأ من المبادئ التسعة في ضوء ما يفعله OpsHub فعلًا، وتقديم الأدلة على ذلك. وحوّل هذا التمرين «الذكاء الاصطناعي المسؤول» من عبارة نتفق معها إلى أمور يمكننا اختبارها. وبفضل ذلك:'],
+                        ['Thank you to Dr. Nagla and the whole A2K4D team. I want to be specific about what the Cup gave us, because it changed our system and not only our slides. The self-assessment made us check each of the nine principles against what OpsHub really does, and show evidence for it. That exercise turned ‘responsible AI’ from a sentence we agreed with into things we could test. Because of it:', 'شكرًا للدكتورة نجلاء ولفريق مركز A2K4D بأكمله. أودّ أن أكون محددًا بشأن ما قدّمته لنا المسابقة، لأنها غيّرت نظامنا نفسه لا عروضنا التقديمية فحسب. فقد دفعنا التقييم الذاتي إلى مراجعة كل مبدأ من المبادئ التسعة في ضوء ما يفعله OpsHub فعلًا، وتقديم الأدلة على ذلك. وحوّل هذا التمرين “الذكاء الاصطناعي المسؤول” من عبارة نتفق معها إلى أمور يمكننا اختبارها. وبفضل ذلك:'],
                         ['list' => [
                             ['Human review now covers every AI output. Nothing the AI drafts is used until a named person approves it.', 'أصبحت المراجعة البشرية تشمل كل مخرجات الذكاء الاصطناعي، فلا يُستخدم أي شيء يصوغه قبل أن يوافق عليه شخص محدد بالاسم.'],
                             ['The AI runs only when a person asks for it, never on a schedule, and every call is logged.', 'لا يعمل الذكاء الاصطناعي إلا عندما يطلبه شخص، ولا يعمل وفق جدول زمني أبدًا، ويُسجَّل كل استدعاء له.'],
@@ -617,6 +619,14 @@
         @endif
     </section>
 
+    {{-- ── The photo after it ── --}}
+    <a href="{{ asset('img/rai-cup/' . $introPhoto['src']) }}" class="rc-photo rc-photo--intro js-media-open"
+       data-image="{{ asset('img/rai-cup/' . $introPhoto['src']) }}" data-title="{{ $t($introPhoto['alt']) }}">
+        <img src="{{ asset('img/rai-cup/thumbs/' . $introPhoto['src']) }}"
+             srcset="{{ asset('img/rai-cup/thumbs/' . $introPhoto['src']) }} 640w, {{ asset('img/rai-cup/' . $introPhoto['src']) }} 1600w"
+             sizes="(max-width: 860px) 92vw, 820px" alt="{{ $t($introPhoto['alt']) }}" loading="lazy">
+    </a>
+
     {{-- Sections are numbered in reading order. --}}
     @php $sec = 0; @endphp
 
@@ -907,10 +917,12 @@
             @if(!empty($edition['testimonials']))
                 <div class="rc-subsec rc-subsec--flat">
                     <h3 class="visually-hidden">{{ tr('Participant testimonials', 'شهادات المشاركين') }}</h3>
-                    {{-- Two cards a view from 768px, one below (data-per-view); each card
-                         keeps its own height, and the carousel takes the tallest in view
-                         (data-auto-height), so a long quote leaves no empty cards beside it --}}
-                    <div class="rc-carousel rc-carousel--quotes swiper js-rc-carousel" data-per-view="2" data-auto-height {{ $carouselData($carouselLabels['quote']) }}>
+                    {{-- Two cards a view from 768px, one below (data-per-view), moving on by
+                         themselves (data-autoplay). The cards share one height, so the page
+                         below stays still as they move. To keep it low, a long quote shows
+                         its first paragraph, and the script puts the rest (data-rest)
+                         behind the button. --}}
+                    <div class="rc-carousel rc-carousel--quotes swiper js-rc-carousel" data-per-view="2" data-autoplay {{ $carouselData($carouselLabels['quote']) }}>
                         <div class="swiper-wrapper">
                             @foreach($edition['testimonials'] as $q)
                                 <div class="swiper-slide">
@@ -918,16 +930,20 @@
                                         <blockquote class="rc-quote__text">
                                             @foreach($q['quote'] as $block)
                                                 @if(isset($block['list']))
-                                                    <ul class="rc-list">
+                                                    <ul class="rc-list" @if(!$loop->first) data-rest @endif>
                                                         @foreach($block['list'] as $item)
                                                             <li>{{ $t($item) }}</li>
                                                         @endforeach
                                                     </ul>
                                                 @else
-                                                    <p>{{ $t($block) }}</p>
+                                                    <p @if(!$loop->first) data-rest @endif>{{ $t($block) }}</p>
                                                 @endif
                                             @endforeach
                                         </blockquote>
+                                        @if(count($q['quote']) > 1)
+                                            <button type="button" class="rc-quote__more js-rc-quote-more" hidden
+                                                    data-more="@lang('translation.read-more+')" data-less="@lang('translation.read-less-')"></button>
+                                        @endif
                                         <figcaption class="rc-quote__by">
                                             <span class="rc-quote__name">{{ $t($q['name']) }}</span>
                                             @if($q['role'])
@@ -1573,6 +1589,8 @@
     .rc-photo img { width: 100%; height: 100%; object-fit: cover; transition: filter .3s ease; }
     .rc-photo:hover img,
     .rc-photo:focus-visible img { filter: brightness(1.08); }
+    /* The one under the intro, at the intro's measure */
+    .rc-photo--intro { max-width: 820px; margin: 0 auto 3rem; }
     .rc-photo:focus-visible { outline: none; }
     .rc-photo:focus-visible::after {
         content: '';
@@ -1705,6 +1723,9 @@
     /* ── Testimonials (the finalist card's box, with the intro box's gold
        edge on the side the text starts), a card a slide ── */
     .rc-quote {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
         margin: 0;
         background: #fff;
         border: 1px solid var(--rc-line);
@@ -1720,10 +1741,35 @@
         color: var(--rc-ink);
     }
     /* Its paragraphs take the quote's type, not the site's paragraph size */
-    .rc-quote__text p { font-size: inherit; line-height: inherit; margin: 0 0 .75rem; }
-    .rc-quote__text p:last-child { margin-bottom: 0; }
-    .rc-quote__text .rc-list { font-size: inherit; line-height: inherit; margin-bottom: .75rem; }
-    .rc-quote__by { margin-top: 1rem; }
+    .rc-quote__text p { font-size: inherit; line-height: inherit; margin: 0; }
+    .rc-quote__text .rc-list { font-size: inherit; line-height: inherit; margin-bottom: 0; }
+    .rc-quote__text > :not(:first-child) { margin-top: .75rem; }
+    .rc-quote__text > :first-child::before { content: '“'; }
+    .rc-quote__text > :last-child::after { content: '”'; }
+    [dir="rtl"] .rc-quote__text > :first-child::before { content: '«'; }
+    [dir="rtl"] .rc-quote__text > :last-child::after { content: '»'; }
+    /* Shortened to its first paragraph */
+    .rc-quote__text:has(> [data-rest][hidden]) > :first-child::after { content: ' …”'; }
+    [dir="rtl"] .rc-quote__text:has(> [data-rest][hidden]) > :first-child::after { content: ' …»'; }
+    .rc-quote__more {
+        align-self: flex-start;
+        /* Taller to tap than it looks: .75rem under the text, as between paragraphs */
+        margin: .25rem 0 -.5rem;
+        padding: .5rem 0;
+        border: 0;
+        background: none;
+        font-size: .82rem;
+        font-weight: 600;
+        line-height: 1.55;
+        color: var(--menablue);
+    }
+    .rc-quote__more:hover,
+    .rc-quote__more:focus-visible { text-decoration: underline; }
+    /* Where the script scrolls to them: clear of the sticky header, 185px at its tallest */
+    .rc-carousel--quotes,
+    .rc-quote__more { scroll-margin-top: 12rem; }
+    /* At the foot of the card, whatever the quote's length */
+    .rc-quote__by { margin-top: auto; padding-top: 1rem; }
     .rc-quote__name {
         display: block;
         font-size: .95rem;
@@ -1846,8 +1892,8 @@
             integrity="sha384-hPkhOzAEx2ZcJuDkANAhjXmtEnqjkADleTxUbwTTJLmwmhV2F4/u6BOcnVL3xxqs" crossorigin="anonymous"></script>
     <script>
         // Every carousel on the page. data-per-view: the cards a view from 768px
-        // (one below); data-auto-height: the carousel takes the tallest slide in
-        // view; data-prev / -next / -goto / -first / -last: what the buttons and
+        // (one below); data-autoplay: it moves on by itself (playInView);
+        // data-prev / -next / -goto / -first / -last: what the buttons and
         // Swiper's screen-reader messages say (%s, the slide's number). No loop,
         // so each slide is there once for a screen reader and the media modal.
         (function () {
@@ -1868,15 +1914,82 @@
                 });
             });
 
+            // A long quote: its first paragraph, and a button for the rest.
+            function openQuote(button, open) {
+                button.closest('.rc-quote').querySelectorAll('[data-rest]').forEach(function (block) {
+                    block.hidden = !open;
+                });
+                button.setAttribute('aria-expanded', open);
+                button.textContent = button.getAttribute(open ? 'data-less' : 'data-more');
+            }
+            document.querySelectorAll('.js-rc-quote-more').forEach(function (button) {
+                openQuote(button, false);
+                button.hidden = false;
+                button.addEventListener('click', function () {
+                    var open = button.getAttribute('aria-expanded') === 'false';
+                    openQuote(button, open);
+                    // Closing pulls the page up from under the reader.
+                    if (!open) button.scrollIntoView({ block: 'nearest' });
+                });
+            });
+
+            // Moves a carousel on by itself while at least half of it is in view.
+            // It waits while the mouse moves over it (not when the page scrolls it
+            // under a still mouse), and stops for good once a visitor uses it.
+            function playInView(el, swiper) {
+                var inView = false, held = false, used = false, timer;
+                // Long enough to read the card that leaves next (at the end, all the
+                // cards in view leave together); at least 6 seconds.
+                function stay() {
+                    var first = swiper.activeIndex;
+                    var words = swiper.slides
+                        .slice(first, first + (swiper.isEnd ? swiper.params.slidesPerView : 1))
+                        .reduce(function (sum, slide) {
+                            return sum + slide.querySelector('.rc-quote__text').innerText.trim().split(/\s+/).length;
+                        }, 0);
+                    return Math.max(6000, words * 200);
+                }
+                function update() {
+                    clearTimeout(timer);
+                    if (!inView || held || used || document.hidden) return;
+                    timer = setTimeout(function () {
+                        if (swiper.isEnd) swiper.slideTo(0); else swiper.slideNext();
+                        update();
+                    }, stay());
+                }
+                function use() {
+                    used = true;
+                    swiper.wrapperEl.setAttribute('aria-live', 'polite');
+                    update();
+                }
+                // Not read out while it moves by itself
+                swiper.wrapperEl.setAttribute('aria-live', 'off');
+                el.addEventListener('pointermove', function (e) {
+                    if (held || e.pointerType !== 'mouse' || !(e.movementX || e.movementY)) return;
+                    held = true;
+                    update();
+                });
+                el.addEventListener('pointerleave', function () { held = false; update(); });
+                el.addEventListener('click', use);
+                el.addEventListener('focusin', use);
+                swiper.on('sliderFirstMove', use);
+                document.addEventListener('visibilitychange', update);
+                new IntersectionObserver(function (entries) {
+                    inView = entries[entries.length - 1].intersectionRatio >= .5;
+                    update();
+                }, { threshold: .5 }).observe(el);
+            }
+
+            var stayStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             document.querySelectorAll('.js-rc-carousel').forEach(function (el) {
                 var perView = parseInt(el.getAttribute('data-per-view') || '1', 10);
                 var breakpoints = {};
                 if (perView > 1) breakpoints[768] = { slidesPerView: perView };
-                new Swiper(el, {
+                var swiper = new Swiper(el, {
                     slidesPerView: 1,
                     spaceBetween: 24,
                     breakpoints: breakpoints,
-                    autoHeight: el.hasAttribute('data-auto-height'),
+                    watchSlidesProgress: true, // focus on a card in view leaves the carousel still
                     navigation: {
                         prevEl: el.querySelector('.rc-carousel__btn--prev'),
                         nextEl: el.querySelector('.rc-carousel__btn--next'),
@@ -1889,6 +2002,15 @@
                         lastSlideMessage: el.getAttribute('data-last'),
                         paginationBulletMessage: (el.getAttribute('data-goto') || '').replace('%s', slideIndex),
                     },
+                });
+                if (el.hasAttribute('data-autoplay') && !stayStill) playInView(el, swiper);
+                // An opened quote closes once its card is out of view, and the
+                // carousel, now shorter, stays in front of the reader.
+                swiper.on('slideChangeTransitionEnd', function () {
+                    el.querySelectorAll('.swiper-slide:not(.swiper-slide-visible) .js-rc-quote-more[aria-expanded="true"]').forEach(function (button) {
+                        openQuote(button, false);
+                        el.scrollIntoView({ block: 'nearest' });
+                    });
                 });
                 fadeIn.observe(el);
             });
