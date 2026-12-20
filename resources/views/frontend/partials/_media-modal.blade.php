@@ -30,6 +30,8 @@
         width: min(900px, 92vw);
     }
     .media-modal__frame { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    /* Drive's player is never shorter than 300px; a 16:9 frame on a phone is, and cut its controls off. */
+    .media-modal__frame:has(iframe[src*="drive.google.com"]) { min-height: 300px; }
     .media-modal__frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
     .media-modal__img {
         display: block; max-width: 100%; max-height: 82vh; margin: 0 auto;

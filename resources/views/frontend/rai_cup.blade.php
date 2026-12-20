@@ -37,7 +37,17 @@
      * A photo is src (under public/img/rai-cup/, 1600px; a tile loads the
      * 640px-wide copy at the same path under public/img/rai-cup/thumbs/) and alt.
      * $pics holds the ones shown in more than one place.
+     *
+     * $opening is the video above the intro: link, title, caption, and poster (a
+     * frame of it, stored like a photo: the video itself starts on a blank slate).
      */
+    $opening = [
+        'link'    => 'https://drive.google.com/file/d/16BWMby6C-GwEDWpJFqWc56gvJ8mUtjlr/view',
+        'title'   => ['More Than a Competition: The RAI Cup Journey', 'أكثر من مجرد مسابقة: رحلة كأس الذكاء الاصطناعي المسؤول'],
+        'caption' => ['How the RAI Cup grew from 41 applications to over 200, and why learning comes before competing.', 'كيف نمت الكأس من 41 طلبًا إلى أكثر من 200 طلب، ولماذا يأتي التعلّم فيها قبل التنافس.'],
+        'poster'  => 'second-edition/journey-talk.jpg',
+    ];
+
     $pics = [
         'ed1-attendees' => ['src' => 'first-edition/attendees.jpg', 'alt' => ['Finalists, judges and guests at the RAI Cup 1.0 awards ceremony', 'الفرق المتأهلة ولجنة التحكيم والضيوف في حفل توزيع جوائز النسخة الأولى']],
         'ed1-workshop'  => ['src' => 'first-edition/workshop.jpg', 'alt' => ['Participants and trainers at a RAI Cup 1.0 workshop', 'المشاركون والمدربون في إحدى ورش عمل النسخة الأولى']],
@@ -539,6 +549,28 @@
 </div>
 
 <div class="container rc-body">
+
+    {{-- ── The talk that opens the page ── --}}
+    <section class="rc-sec rc-opening" id="opening" aria-labelledby="opening-title">
+        <div class="rc-sec__head">
+            <div>
+                <h2 class="rc-sec__title" id="opening-title">{{ $t($opening['title']) }}</h2>
+                <p class="rc-sec__sub">{{ $t($opening['caption']) }}</p>
+            </div>
+        </div>
+        {{-- The title is above the link, so it names the link from there. --}}
+        <a href="{{ $opening['link'] }}" class="rc-video js-media-open" target="_blank" rel="noopener" aria-labelledby="opening-title"
+           data-embed="{{ $video($opening['link'])->embed_url }}" data-title="{{ $t($opening['title']) }}">
+            <span class="rc-video__thumb">
+                <img src="{{ asset('img/rai-cup/thumbs/' . $opening['poster']) }}"
+                     srcset="{{ asset('img/rai-cup/thumbs/' . $opening['poster']) }} 640w, {{ asset('img/rai-cup/' . $opening['poster']) }} 1600w"
+                     sizes="(max-width: 860px) 92vw, 820px" alt="">
+                <span class="rc-video__play" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" focusable="false"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                </span>
+            </span>
+        </a>
+    </section>
 
     {{-- ── Intro ── --}}
     <section class="rc-intro">
@@ -1154,6 +1186,8 @@
 
     /* ── Sections ── */
     .rc-sec { margin-bottom: 3rem; scroll-margin-top: 6rem; }
+    /* The talk that opens the page, at the measure of the intro under it */
+    .rc-opening { max-width: 820px; margin-inline: auto; }
     .rc-sec__head {
         display: flex;
         align-items: flex-start;
@@ -1583,10 +1617,11 @@
     /* Out of flow, so a thumbnail of another shape (YouTube's are 4:3) is
        cropped to the 16:9 box instead of stretching the card. */
     .rc-video__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+    /* Centred by margin: the layout's fade-in animation takes over `transform`. */
     .rc-video__play {
         position: absolute;
-        top: 50%; left: 50%;
-        transform: translate(-50%, -50%);
+        inset: 0;
+        margin: auto;
         width: 56px;
         height: 56px;
         border-radius: 50%;
@@ -1595,7 +1630,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding-inline-start: 4px;
+        padding-left: 4px; /* the triangle points right in both languages */
         box-shadow: 0 6px 18px rgba(1,22,46,.35);
     }
     .rc-video__title {
