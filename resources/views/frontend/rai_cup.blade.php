@@ -141,7 +141,7 @@
                 [
                     'name'    => 'AgriCan',
                     'initial' => 'A',
-                    'place'   => ['Fourth place', 'المركز الرابع'],
+                    'place'   => ['Third place', 'المركز الثالث'], // shared with Cloudilic
                     'sector'  => ['Agritech', 'التكنولوجيا الزراعية'],
                     'country' => null,
                     'desc'    => [
@@ -444,13 +444,13 @@
             'first' => tr('This is the first photo', 'هذه هي الصورة الأولى'),
             'last'  => tr('This is the last photo', 'هذه هي الصورة الأخيرة'),
         ],
-        'quote' => [
-            'prev'  => tr('Previous testimonial', 'الشهادة السابقة'),
-            'next'  => tr('Next testimonial', 'الشهادة التالية'),
-            'goto'  => tr('Go to testimonial %s', 'الانتقال إلى الشهادة %s'),
-            'first' => tr('This is the first testimonial', 'هذه هي الشهادة الأولى'),
-            'last'  => tr('This is the last testimonial', 'هذه هي الشهادة الأخيرة'),
-        ],
+    ];
+    // The testimonial bar's buttons (it is not a Swiper carousel)
+    $tickerLabels = [
+        'prev'  => tr('Previous testimonial', 'الشهادة السابقة'),
+        'next'  => tr('Next testimonial', 'الشهادة التالية'),
+        'pause' => tr('Pause the testimonials', 'إيقاف حركة الشهادات'),
+        'play'  => tr('Play the testimonials', 'تشغيل حركة الشهادات'),
     ];
     $carouselData = fn (array $labels) => new \Illuminate\Support\HtmlString(collect($labels)
         ->map(fn ($text, $key) => 'data-' . $key . '="' . e($text) . '"')->implode(' '));
@@ -916,46 +916,56 @@
 
             @if(!empty($edition['testimonials']))
                 <div class="rc-subsec rc-subsec--flat">
-                    <h3 class="visually-hidden">{{ tr('Participant testimonials', 'شهادات المشاركين') }}</h3>
-                    {{-- Two cards a view from 768px, one below (data-per-view), moving on by
-                         themselves (data-autoplay). The cards share one height, so the page
-                         below stays still as they move. To keep it low, a long quote shows
-                         its first paragraph, and the script puts the rest (data-rest)
-                         behind the button. --}}
-                    <div class="rc-carousel rc-carousel--quotes swiper js-rc-carousel" data-per-view="2" data-autoplay {{ $carouselData($carouselLabels['quote']) }}>
-                        <div class="swiper-wrapper">
-                            @foreach($edition['testimonials'] as $q)
-                                <div class="swiper-slide">
-                                    <figure class="rc-quote">
-                                        <blockquote class="rc-quote__text">
-                                            @foreach($q['quote'] as $block)
-                                                @if(isset($block['list']))
-                                                    <ul class="rc-list" @if(!$loop->first) data-rest @endif>
-                                                        @foreach($block['list'] as $item)
-                                                            <li>{{ $t($item) }}</li>
-                                                        @endforeach
-                                                    </ul>
-                                                @else
-                                                    <p @if(!$loop->first) data-rest @endif>{{ $t($block) }}</p>
-                                                @endif
-                                            @endforeach
-                                        </blockquote>
-                                        @if(count($q['quote']) > 1)
-                                            <button type="button" class="rc-quote__more js-rc-quote-more" hidden
-                                                    data-more="@lang('translation.read-more+')" data-less="@lang('translation.read-less-')"></button>
-                                        @endif
-                                        <figcaption class="rc-quote__by">
-                                            <span class="rc-quote__name">{{ $t($q['name']) }}</span>
-                                            @if($q['role'])
-                                                <span class="rc-quote__role">{{ $t($q['role']) }}</span>
+                    <h3 class="rc-subsec__heading" id="{{ $edition['id'] }}-testimonials">{{ tr('Testimonials', 'الشهادات') }}</h3>
+                    {{-- A bar that moves on by itself and that a visitor can scroll
+                         through (touch, trackpad, keyboard, the arrows). The script puts a
+                         copy of the cards after them, so it runs on without a seam. The
+                         cards share one height; a long quote shows its first paragraph,
+                         and the script puts the rest (data-rest) behind the button. --}}
+                    <div class="rc-ticker js-rc-ticker">
+                        <div class="rc-ticker__track" role="region" tabindex="0" aria-labelledby="{{ $edition['id'] }}-testimonials">
+                            <ul class="rc-ticker__list">
+                                @foreach($edition['testimonials'] as $q)
+                                    <li class="rc-ticker__item">
+                                        <figure class="rc-quote">
+                                            <blockquote class="rc-quote__text">
+                                                @foreach($q['quote'] as $block)
+                                                    @if(isset($block['list']))
+                                                        <ul class="rc-list" @if(!$loop->first) data-rest @endif>
+                                                            @foreach($block['list'] as $item)
+                                                                <li>{{ $t($item) }}</li>
+                                                            @endforeach
+                                                        </ul>
+                                                    @else
+                                                        <p @if(!$loop->first) data-rest @endif>{{ $t($block) }}</p>
+                                                    @endif
+                                                @endforeach
+                                            </blockquote>
+                                            @if(count($q['quote']) > 1)
+                                                <button type="button" class="rc-quote__more js-rc-quote-more" hidden
+                                                        data-more="@lang('translation.read-more+')" data-less="@lang('translation.read-less-')"></button>
                                             @endif
-                                        </figcaption>
-                                    </figure>
-                                </div>
-                            @endforeach
+                                            <figcaption class="rc-quote__by">
+                                                <span class="rc-quote__name">{{ $t($q['name']) }}</span>
+                                                @if($q['role'])
+                                                    <span class="rc-quote__role">{{ $t($q['role']) }}</span>
+                                                @endif
+                                            </figcaption>
+                                        </figure>
+                                    </li>
+                                @endforeach
+                            </ul>
                         </div>
                         @if(count($edition['testimonials']) > 1)
-                            {{ $carouselControls($carouselLabels['quote']) }}
+                            <div class="rc-carousel__controls">
+                                <button type="button" class="rc-carousel__btn js-rc-ticker-prev" aria-label="{{ $tickerLabels['prev'] }}">{!! $chevron('15 18 9 12 15 6') !!}</button>
+                                <button type="button" class="rc-carousel__btn rc-ticker__play js-rc-ticker-play" hidden
+                                        aria-label="{{ $tickerLabels['pause'] }}" data-pause="{{ $tickerLabels['pause'] }}" data-play="{{ $tickerLabels['play'] }}">
+                                    <svg class="rc-ticker__icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                                    <svg class="rc-ticker__icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                                </button>
+                                <button type="button" class="rc-carousel__btn js-rc-ticker-next" aria-label="{{ $tickerLabels['next'] }}">{!! $chevron('9 18 15 12 9 6') !!}</button>
+                            </div>
                         @endif
                     </div>
                 </div>
@@ -1264,8 +1274,8 @@
         margin-inline-start: 1.4rem;
         margin-bottom: 1.75rem;
     }
-    /* A part of an edition: its heading is for screen readers only, so the
-       rail that ran down from the lettered heading goes with it */
+    /* A part of an edition: no lettered heading (most have one for screen
+       readers only; the testimonials' is plain), so no rail runs down from it */
     .rc-subsec.rc-subsec--flat {
         padding-inline-start: 0;
         border-inline-start: 0;
@@ -1720,8 +1730,38 @@
         color: var(--rc-muted);
     }
 
-    /* ── Testimonials (the finalist card's box, with the intro box's gold
-       edge on the side the text starts), a card a slide ── */
+    /* ── Testimonials: a bar of cards that moves on by itself and scrolls.
+       Its scrollbar is hidden: the arrows under it are the mouse's way through. ── */
+    .rc-ticker__track {
+        position: relative; /* the cards' offsetParent, for the script */
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        /* Room for the cards' shadow, which the scroller would cut, taken back outside */
+        padding-block: .5rem 1rem;
+        margin-block: -.5rem -1rem;
+        border-radius: 12px;
+    }
+    .rc-ticker__track::-webkit-scrollbar { display: none; }
+    /* Inside its box: the buttons start where the box ends */
+    .rc-ticker__track:focus-visible { outline: 2px solid var(--menablue); outline-offset: -2px; }
+    .rc-ticker__list {
+        display: flex;
+        gap: 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    /* One width; the next card shows at the edge of a phone */
+    .rc-ticker__item { flex: 0 0 min(23rem, 85%); display: flex; }
+    .rc-ticker__item > .rc-quote { flex: 1; height: auto; }
+    /* Media icons point the same way in both languages */
+    [dir="rtl"] .rc-carousel__btn.rc-ticker__play svg { transform: none; }
+    .rc-ticker__play.is-stopped .rc-ticker__icon-pause,
+    .rc-ticker__play:not(.is-stopped) .rc-ticker__icon-play { display: none; }
+
+    /* A testimonial: the finalist card's box, with the intro box's gold
+       edge on the side the text starts */
     .rc-quote {
         display: flex;
         flex-direction: column;
@@ -1766,7 +1806,7 @@
     .rc-quote__more:hover,
     .rc-quote__more:focus-visible { text-decoration: underline; }
     /* Where the script scrolls to them: clear of the sticky header, 185px at its tallest */
-    .rc-carousel--quotes,
+    .rc-ticker,
     .rc-quote__more { scroll-margin-top: 12rem; }
     /* At the foot of the card, whatever the quote's length */
     .rc-quote__by { margin-top: auto; padding-top: 1rem; }
@@ -1891,19 +1931,19 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@9.4.1/swiper-bundle.min.js"
             integrity="sha384-hPkhOzAEx2ZcJuDkANAhjXmtEnqjkADleTxUbwTTJLmwmhV2F4/u6BOcnVL3xxqs" crossorigin="anonymous"></script>
     <script>
-        // Every carousel on the page. data-per-view: the cards a view from 768px
-        // (one below); data-autoplay: it moves on by itself (playInView);
-        // data-prev / -next / -goto / -first / -last: what the buttons and
-        // Swiper's screen-reader messages say (%s, the slide's number). No loop,
-        // so each slide is there once for a screen reader and the media modal.
+        // The photo carousels (Swiper), one photo a view. data-prev / -next /
+        // -goto / -first / -last: what the buttons and Swiper's screen-reader
+        // messages say (%s, the slide's number). No loop, so each slide is there
+        // once for a screen reader and the media modal. Then the testimonial
+        // bar (runTicker).
         (function () {
             var slideIndex = '{' + '{index}}';
 
             // The layout fades text and images in as they scroll into view, and
-            // a slide off to the side is not in view until it slides in. So the
-            // slides' content fades in with its carousel, once.
+            // a slide or card off to the side is not in view until it moves in.
+            // So their content fades in with its carousel or bar, once.
             var fadeTargets = ['span', 'ul', 'img', 'p', 'a', 'h3', 'h4', 'button']
-                .map(function (tag) { return '.swiper-slide ' + tag; }).join(', ');
+                .map(function (tag) { return '.swiper-slide ' + tag + ', .rc-ticker__track ' + tag; }).join(', ');
             var fadeIn = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     if (!entry.isIntersecting) return;
@@ -1914,7 +1954,194 @@
                 });
             });
 
-            // A long quote: its first paragraph, and a button for the rest.
+            // The testimonial bar. It moves on by itself, a little at a time, and
+            // runs on without a seam: once it has moved a whole set of cards on, it
+            // steps back to the same picture at the start. It stops under a moving
+            // mouse (not when the page scrolls it under a still one), while the
+            // keyboard is in it, while a quote is open, for a while after the
+            // visitor scrolls it or uses the arrows, out of view, and for good on
+            // Pause. With reduced motion it only scrolls.
+            var TICKER_SPEED = 24;  // px a second
+            var TICKER_REST = 5000; // ms it waits after the visitor moves it
+            function runTicker(root, move) {
+                var track = root.querySelector('.rc-ticker__track');
+                var list = root.querySelector('.rc-ticker__list');
+                var items = Array.prototype.slice.call(list.children);
+                var play = root.querySelector('.js-rc-ticker-play');
+                var prev = root.querySelector('.js-rc-ticker-prev');
+                var next = root.querySelector('.js-rc-ticker-next');
+                // Positions count from the start of the line, in both languages
+                var sign = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+                var setAt = null; // where it last put itself
+                function at() { return track.scrollLeft * sign; }
+                function go(p) { track.scrollLeft = p * sign; setAt = track.scrollLeft; }
+                function step() { return Math.abs(items[1].offsetLeft - items[0].offsetLeft); }
+
+                // Nothing to move when every card is in view already
+                var looping = move && items.length > 1 && track.scrollWidth > track.clientWidth + 1;
+                if (looping) {
+                    items.forEach(function (item) {
+                        var copy = item.cloneNode(true);
+                        copy.setAttribute('aria-hidden', 'true');
+                        copy.querySelectorAll('button, a').forEach(function (b) {
+                            b.setAttribute('tabindex', '-1');
+                            // Clicked, it would take focus, and a screen reader would read the copy
+                            b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+                        });
+                        list.appendChild(copy);
+                    });
+                }
+                function setWidth() { return items.length * step(); }
+
+                var pos = 0, shown = null, last = null, frame = null, wait = null;
+                var inView = false, held = false, keyboard = false, stopped = false, movedAt = -Infinity;
+                function open() { return !!list.querySelector('.js-rc-quote-more[aria-expanded="true"]'); }
+                function running() {
+                    return looping && inView && !held && !keyboard && !stopped && !document.hidden
+                        && !open() && performance.now() - movedAt >= TICKER_REST;
+                }
+                function update() {
+                    if (running()) {
+                        if (frame === null) { pos = at(); shown = null; last = null; frame = requestAnimationFrame(tick); }
+                    } else if (frame !== null) {
+                        cancelAnimationFrame(frame);
+                        frame = null;
+                    }
+                }
+                function tick(now) {
+                    frame = null;
+                    // The visitor moved it in between
+                    if (shown !== null && Math.abs(at() - shown) > 2) return moved();
+                    var dt = last === null ? 0 : Math.min(now - last, 50);
+                    last = now;
+                    pos += TICKER_SPEED * dt / 1000;
+                    if (pos >= setWidth()) pos -= setWidth();
+                    go(pos);
+                    shown = at();
+                    frame = requestAnimationFrame(tick);
+                }
+                // It waits a while after the visitor moves it, then goes on from there
+                function moved(ms) {
+                    ms = typeof ms === 'number' ? ms : TICKER_REST;
+                    movedAt = performance.now() - (TICKER_REST - ms);
+                    update();
+                    clearTimeout(wait);
+                    wait = setTimeout(update, ms + 50);
+                }
+
+                // The arrows: to the edge of the next card or the one before,
+                // round from the last card to the first and back when it loops.
+                var aim = null, aimTimer;
+                function jump(dir) {
+                    moved();
+                    var s = step(), p = aim !== null ? aim : at();
+                    if (looping && dir < 0 && p < s - 1) { p += setWidth(); go(p); }
+                    if (looping && dir > 0 && p + s > track.scrollWidth - track.clientWidth) { p -= setWidth(); go(p); }
+                    var target = dir > 0 ? (Math.floor(p / s + .01) + 1) * s : (Math.ceil(p / s - .01) - 1) * s;
+                    target = Math.min(Math.max(0, target), track.scrollWidth - track.clientWidth);
+                    aim = target;
+                    clearTimeout(aimTimer);
+                    aimTimer = setTimeout(function () { aim = null; }, 700);
+                    track.scrollTo({ left: target * sign, behavior: move ? 'smooth' : 'auto' });
+                }
+                if (prev) prev.addEventListener('click', function () { jump(-1); });
+                if (next) next.addEventListener('click', function () { jump(1); });
+                function ends() {
+                    if (looping || !prev) return;
+                    prev.disabled = at() <= 1;
+                    next.disabled = at() >= track.scrollWidth - track.clientWidth - 1;
+                }
+                ends();
+                window.addEventListener('resize', ends);
+
+                if (play && looping) {
+                    play.hidden = false;
+                    play.addEventListener('click', function () {
+                        stopped = !stopped;
+                        play.classList.toggle('is-stopped', stopped);
+                        play.setAttribute('aria-label', play.getAttribute(stopped ? 'data-play' : 'data-pause'));
+                        update();
+                    });
+                }
+
+                root.addEventListener('pointermove', function (e) {
+                    if (e.pointerType !== 'mouse' || !(e.movementX || e.movementY)) return;
+                    // Not over Pause / Play: that button does what it says at once
+                    var hold = !(play && play.contains(e.target));
+                    if (hold === held) return;
+                    held = hold;
+                    update();
+                });
+                root.addEventListener('pointerleave', function () { held = false; update(); });
+                track.addEventListener('touchstart', moved, { passive: true });
+                // Any scrolling it did not do itself, a swipe's glide included
+                track.addEventListener('scroll', function () {
+                    if (setAt === null || Math.abs(track.scrollLeft - setAt) > 1) moved();
+                    ends();
+                }, { passive: true });
+                track.addEventListener('wheel', function (e) { if (e.deltaX) moved(); }, { passive: true });
+                // The keyboard, not a click: a clicked button keeps its focus
+                track.addEventListener('focusin', function (e) {
+                    keyboard = e.target.matches(':focus-visible');
+                    update();
+                });
+                track.addEventListener('focusout', function (e) {
+                    if (!track.contains(e.relatedTarget)) { keyboard = false; update(); }
+                });
+                track.addEventListener('keydown', moved);
+                // Opening or closing a quote (the button has toggled it by now)
+                list.addEventListener('click', update);
+                document.addEventListener('visibilitychange', update);
+                // Once at least half of it is in view; the first time, it shows
+                // the cards still for a moment before they move.
+                var seen = false;
+                new IntersectionObserver(function (entries) {
+                    inView = entries[entries.length - 1].intersectionRatio >= .5;
+                    if (inView && !seen) { seen = true; moved(2000); }
+                    update();
+                }, { threshold: .5 }).observe(track);
+                // A quote left open closes once its card is out of the bar, and
+                // the bar, now lower, stays in front of the reader.
+                var cardSeen = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        var button = entry.target.querySelector('.js-rc-quote-more[aria-expanded="true"]');
+                        if (entry.isIntersecting || !button) return;
+                        openQuote(button, false);
+                        root.scrollIntoView({ block: 'nearest' });
+                        update();
+                    });
+                }, { root: track });
+                Array.prototype.forEach.call(list.children, function (item) { cardSeen.observe(item); });
+            }
+
+            var stayStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.querySelectorAll('.js-rc-carousel').forEach(function (el) {
+                new Swiper(el, {
+                    slidesPerView: 1,
+                    spaceBetween: 24,
+                    watchSlidesProgress: true, // focus on the slide in view leaves the carousel still
+                    navigation: {
+                        prevEl: el.querySelector('.rc-carousel__btn--prev'),
+                        nextEl: el.querySelector('.rc-carousel__btn--next'),
+                    },
+                    pagination: { el: el.querySelector('.rc-carousel__dots'), clickable: true },
+                    a11y: {
+                        prevSlideMessage: el.getAttribute('data-prev'),
+                        nextSlideMessage: el.getAttribute('data-next'),
+                        firstSlideMessage: el.getAttribute('data-first'),
+                        lastSlideMessage: el.getAttribute('data-last'),
+                        paginationBulletMessage: (el.getAttribute('data-goto') || '').replace('%s', slideIndex),
+                    },
+                });
+                fadeIn.observe(el);
+            });
+            document.querySelectorAll('.js-rc-ticker').forEach(function (el) {
+                runTicker(el, !stayStill);
+                fadeIn.observe(el);
+            });
+
+            // A long quote: its first paragraph, and a button for the rest. Set up
+            // after the bar has copied its cards, so the copies' buttons work too.
             function openQuote(button, open) {
                 button.closest('.rc-quote').querySelectorAll('[data-rest]').forEach(function (block) {
                     block.hidden = !open;
@@ -1931,88 +2158,6 @@
                     // Closing pulls the page up from under the reader.
                     if (!open) button.scrollIntoView({ block: 'nearest' });
                 });
-            });
-
-            // Moves a carousel on by itself while at least half of it is in view.
-            // It waits while the mouse moves over it (not when the page scrolls it
-            // under a still mouse), and stops for good once a visitor uses it.
-            function playInView(el, swiper) {
-                var inView = false, held = false, used = false, timer;
-                // Long enough to read the card that leaves next (at the end, all the
-                // cards in view leave together); at least 6 seconds.
-                function stay() {
-                    var first = swiper.activeIndex;
-                    var words = swiper.slides
-                        .slice(first, first + (swiper.isEnd ? swiper.params.slidesPerView : 1))
-                        .reduce(function (sum, slide) {
-                            return sum + slide.querySelector('.rc-quote__text').innerText.trim().split(/\s+/).length;
-                        }, 0);
-                    return Math.max(6000, words * 200);
-                }
-                function update() {
-                    clearTimeout(timer);
-                    if (!inView || held || used || document.hidden) return;
-                    timer = setTimeout(function () {
-                        if (swiper.isEnd) swiper.slideTo(0); else swiper.slideNext();
-                        update();
-                    }, stay());
-                }
-                function use() {
-                    used = true;
-                    swiper.wrapperEl.setAttribute('aria-live', 'polite');
-                    update();
-                }
-                // Not read out while it moves by itself
-                swiper.wrapperEl.setAttribute('aria-live', 'off');
-                el.addEventListener('pointermove', function (e) {
-                    if (held || e.pointerType !== 'mouse' || !(e.movementX || e.movementY)) return;
-                    held = true;
-                    update();
-                });
-                el.addEventListener('pointerleave', function () { held = false; update(); });
-                el.addEventListener('click', use);
-                el.addEventListener('focusin', use);
-                swiper.on('sliderFirstMove', use);
-                document.addEventListener('visibilitychange', update);
-                new IntersectionObserver(function (entries) {
-                    inView = entries[entries.length - 1].intersectionRatio >= .5;
-                    update();
-                }, { threshold: .5 }).observe(el);
-            }
-
-            var stayStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            document.querySelectorAll('.js-rc-carousel').forEach(function (el) {
-                var perView = parseInt(el.getAttribute('data-per-view') || '1', 10);
-                var breakpoints = {};
-                if (perView > 1) breakpoints[768] = { slidesPerView: perView };
-                var swiper = new Swiper(el, {
-                    slidesPerView: 1,
-                    spaceBetween: 24,
-                    breakpoints: breakpoints,
-                    watchSlidesProgress: true, // focus on a card in view leaves the carousel still
-                    navigation: {
-                        prevEl: el.querySelector('.rc-carousel__btn--prev'),
-                        nextEl: el.querySelector('.rc-carousel__btn--next'),
-                    },
-                    pagination: { el: el.querySelector('.rc-carousel__dots'), clickable: true },
-                    a11y: {
-                        prevSlideMessage: el.getAttribute('data-prev'),
-                        nextSlideMessage: el.getAttribute('data-next'),
-                        firstSlideMessage: el.getAttribute('data-first'),
-                        lastSlideMessage: el.getAttribute('data-last'),
-                        paginationBulletMessage: (el.getAttribute('data-goto') || '').replace('%s', slideIndex),
-                    },
-                });
-                if (el.hasAttribute('data-autoplay') && !stayStill) playInView(el, swiper);
-                // An opened quote closes once its card is out of view, and the
-                // carousel, now shorter, stays in front of the reader.
-                swiper.on('slideChangeTransitionEnd', function () {
-                    el.querySelectorAll('.swiper-slide:not(.swiper-slide-visible) .js-rc-quote-more[aria-expanded="true"]').forEach(function (button) {
-                        openQuote(button, false);
-                        el.scrollIntoView({ block: 'nearest' });
-                    });
-                });
-                fadeIn.observe(el);
             });
         })();
     </script>
