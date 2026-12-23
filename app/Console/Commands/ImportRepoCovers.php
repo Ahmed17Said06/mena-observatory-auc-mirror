@@ -85,7 +85,14 @@ class ImportRepoCovers extends Command
                 continue;
             }
 
-            $disk->put($path, file_get_contents($file));
+            // The public disk does not throw: a write it cannot make returns
+            // false. Save the path only once the file is there, or the
+            // resource points at a missing cover and later runs skip it.
+            if (! $disk->put($path, file_get_contents($file)) || ! $disk->exists($path)) {
+                $this->error("      could not write {$disk->path($path)}; nothing was saved for #{$id}.");
+                $this->error('      Check that the user running this command can write to ' . $disk->path('repo_covers') . ', then run it again.');
+                return self::FAILURE;
+            }
             $repo->image = $path;
             $repo->save();
             $done++;
